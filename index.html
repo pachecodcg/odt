@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Office of Digital Technologies · November 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Digital Technologies at DCG · December 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ts:1;
@@ -19,7 +20,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:var(--body);background:var(--page);color:var(--navy);line-height:1.4;-webkit-font-smoothing:antialiased;letter-spacing:-0.01em;height:100vh;overflow:hidden}
-#board{height:100%;display:flex;flex-direction:column}
+#board{height:100%;display:flex;flex-direction:column;position:relative}
 
 /* ===== TOP BAR ===== */
 .topbar{flex:0 0 auto;z-index:60;background:rgba(238,238,238,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid rgba(0,51,89,.10);padding:9px 0}
@@ -46,7 +47,7 @@ body{font-family:var(--body);background:var(--page);color:var(--navy);line-heigh
 #fsBtn svg{flex-shrink:0}
 
 /* ===== GRID ===== */
-.main{flex:1 1 auto;min-height:0;width:100%;padding:10px 24px 12px;display:grid;gap:10px;grid-template-columns:repeat(24,1fr);grid-template-rows:1.2fr minmax(0,1fr) minmax(0,1fr);
+.main{flex:1 1 auto;min-height:0;width:100%;padding:10px 24px 12px;display:grid;gap:10px;grid-template-columns:repeat(24,1fr);grid-template-rows:1.1fr minmax(0,1.1fr) minmax(0,.95fr);
   grid-template-areas:
   "ado ado ado ado ado ado sub sub sub sub sub sub add add add add add add fund fund fund fund fund fund"
   "eq  eq  eq  eq  eq  eq  eq  eq  ass ass ass ass ass cur cur cur cur cur res res res res res res"
@@ -71,7 +72,7 @@ body{font-family:var(--body);background:var(--page);color:var(--navy);line-heigh
 .kchip:active{transform:translateY(0) scale(.985)}
 .kchip:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .kchip>div:first-child{min-width:0}
-.kchip .n{font-family:var(--disp);font-weight:600;font-size:clamp(15px,2.1vh,21px);line-height:1;letter-spacing:-.8px;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kchip .n{font-family:var(--disp);font-weight:600;font-size:calc(17.5px*var(--ts));line-height:1;letter-spacing:-.8px;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
 .kchip .n small{font-size:.62em;font-weight:600;letter-spacing:-.3px}
 .kchip .lab{font-family:var(--disp);font-weight:500;font-size:calc(10.5px*var(--ts));color:var(--navy);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .kchip .sub{font-size:calc(10px*var(--ts));color:var(--muted);font-weight:500;line-height:1.15;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -115,8 +116,10 @@ a.pill:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .trend{font-family:var(--disp);font-weight:600;font-size:calc(8.5px*var(--ts));letter-spacing:.2px;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;font-variant-numeric:tabular-nums;vertical-align:-1px}
 .trend svg{width:8px;height:8px;flex-shrink:0}
 .trend.good{color:var(--green-dk)}.trend.bad{color:var(--bad)}.trend.flat{color:#c8c8c8}
+.trend.avg{color:#7d8a92}
 .sheet.navy .trend.good,.fund .trend.good{color:var(--green-lt)}
 .sheet.navy .trend.bad{color:#ff8d7e}
+.na{display:inline-block;width:9px;height:1.5px;border-radius:1px;background:var(--silver);vertical-align:middle}
 .pend{display:inline-block;width:12px;height:2px;border-radius:1px;background:var(--silver-lr);vertical-align:middle}
 .pend.txt{width:auto;height:auto;background:none;font-family:var(--disp);font-weight:600;font-size:calc(9px*var(--ts));letter-spacing:.6px;text-transform:uppercase;color:var(--silver)}
 
@@ -140,7 +143,7 @@ a.pill:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 /* ===== MANUFACTURING CARDS ===== */
 .mfg{cursor:pointer}
 .mfg:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-.mfg-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:3px;flex:0 0 auto}
+.mfg-hd{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:4px 8px;margin-bottom:3px;flex:0 0 auto}
 .mfg-t{font-family:var(--disp);font-weight:700;font-size:calc(16px*var(--ts));letter-spacing:-.4px;line-height:1.1;color:var(--navy);margin-top:3px}
 .mfg-badge{height:18px;align-self:flex-start;font-family:var(--disp);font-weight:700;font-size:calc(8.5px*var(--ts));letter-spacing:.5px;text-transform:uppercase;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;line-height:1.2;min-height:18px;margin-top:2px;flex-shrink:0}
 .mfg-badge.attn{background:rgba(10,74,117,.10);color:var(--navy-lt)}
@@ -187,7 +190,7 @@ a.pill:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .fund-in{position:relative;z-index:2;padding:13px 17px;display:flex;flex-direction:column;gap:8px;justify-content:center;height:100%;min-height:0}
 .fund-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);color:var(--green-pale);font-family:var(--disp);font-weight:700;font-size:calc(8.5px*var(--ts));letter-spacing:.5px;text-transform:uppercase;padding:3px 9px;border-radius:999px;min-height:18px;align-self:flex-start}
 .fund-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green)}
-.fund-n{font-family:var(--disp);font-weight:600;font-size:clamp(22px,3.4vh,32px);line-height:1;letter-spacing:-1.4px;color:#fff}
+.fund-n{font-family:var(--disp);font-weight:600;font-size:calc(26.5px*var(--ts));line-height:1;letter-spacing:-1.4px;color:#fff}
 .fund-cap{font-family:var(--disp);font-weight:600;font-size:calc(8px*var(--ts));letter-spacing:1.3px;text-transform:uppercase;color:var(--green-pale);margin-top:3px}
 .fund-r .fname{font-family:var(--disp);font-weight:600;font-size:calc(12px*var(--ts));color:#fff;letter-spacing:-.2px}
 .fund-r .fpurp{font-size:calc(10.5px*var(--ts));color:var(--silver-lt);margin-top:3px;line-height:1.4;font-weight:500;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -226,7 +229,7 @@ a.pill:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 /* ===== SHEET ===== */
 .ovl{position:fixed;inset:0;z-index:100;background:rgba(0,34,64,.32);backdrop-filter:saturate(140%) blur(8px);-webkit-backdrop-filter:saturate(140%) blur(8px);display:flex;align-items:center;justify-content:center;padding:28px;opacity:0;pointer-events:none;transition:opacity .28s ease}
 .ovl.on{opacity:1;pointer-events:auto}
-.sheet{background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(0,34,64,.18),0 32px 80px rgba(0,34,64,.28);width:min(580px,94vw);max-height:84vh;display:flex;flex-direction:column;overflow:hidden;transform:translateY(14px) scale(.97);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.sheet{background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(0,34,64,.18),0 32px 80px rgba(0,34,64,.28);width:580px;max-width:calc(100vw - 20px);max-height:84vh;max-height:min(84dvh,calc(100dvh - 32px));display:flex;flex-direction:column;overflow:hidden;transform:translateY(14px) scale(.97);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 .ovl.on .sheet{transform:translateY(0) scale(1)}
 .sheet.navy{background:linear-gradient(135deg,#002240 0%,#003359 62%,#0a4a75 100%);color:#fff}
 .sh-top{padding:18px 22px 0;flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -243,6 +246,13 @@ a.pill:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 body{overflow-x:hidden}
 #fitwrap{height:100%;min-height:0}
 #board.fitted{transform-origin:top left;will-change:transform}
+html.tsflow body{overflow-y:auto;height:auto}
+html.tsflow #board{height:auto}
+html.tsflow #fitwrap{height:auto}
+html.tsflow .main{grid-template-rows:auto auto auto;height:auto}
+html.tsflow .scard,html.tsflow .fund{min-height:0}
+html.tsflow .gauge-main .chartbox{max-height:none;height:200px}
+html.tsflow .ado-bd{min-height:240px;grid-template-columns:1fr 1fr}
 .zoomctl{display:inline-flex;align-items:stretch;border:.5px solid rgba(0,51,89,.12);border-radius:9px;background:rgba(255,255,255,.8);overflow:hidden}
 .zoomctl button{font-family:var(--disp);font-weight:600;font-size:12px;color:var(--navy);background:transparent;border:0;padding:7px 10px;cursor:pointer;line-height:1;transition:background .18s}
 .zoomctl button:hover{background:#fff}
@@ -298,7 +308,7 @@ body{overflow-x:hidden}
 a.pill.live.lnk{margin-top:12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:calc(10px*var(--ts));padding:5px 11px}
 
 /* ===== REVIEW MODE ===== */
-#revOverlay{position:fixed;inset:0;z-index:70;background:rgba(6,22,38,.45);opacity:0;pointer-events:none;transition:opacity .5s ease}
+#revOverlay{position:absolute;inset:0;z-index:70;background:rgba(6,22,38,.45);opacity:0;pointer-events:none;transition:opacity .5s ease}
 body.review #revOverlay{opacity:1}
 body.review .tb-actions{position:relative;z-index:75}
 body.review .hl{position:relative;z-index:75;border-radius:var(--r-sm);box-shadow:0 0 16px 3px rgba(255,255,255,.40)}
@@ -306,11 +316,6 @@ body.review .irow.hl,body.review .kchip.hl,body.review .ado-bd.hl{background:#ff
 body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 #store{display:none}
 
-@media (max-width:980px){
-  body{height:auto;overflow:auto}#board{height:auto;display:block}
-  .main{display:flex;flex-direction:column;height:auto}
-  .scard,.fund{min-height:200px}.topbar-in{flex-wrap:wrap}.hero-meta{flex-wrap:wrap;gap:12px}
-}
 @media print{
   @page{size:letter landscape;margin:6mm}
   html{background:#fff!important}
@@ -325,16 +330,95 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
   .tb-actions{display:flex!important}.revnote{max-width:320px}.revnote::before{display:none}
   .revnote .scr{display:none}.revnote .prt{display:inline}.hl{box-shadow:none!important}
 }
+/* ===== Stack layout: tablets, small laptops and phones. Cards take their natural height and the page scrolls. ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{height:100dvh}
+@media (hover:none){.irow:hover,.kchip:hover,.wins:hover,.askrow:hover{transform:none}}
+/* Stack layout (class set by the script): small or low-resolution screens, tablets and phones. */
+html.stack,html.stack body{height:auto}
+html.stack body{height:auto;min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-y:auto;padding:0 max(12px,env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));-webkit-overflow-scrolling:touch}
+html.stack #fitwrap,html.stack #board{height:auto!important;width:auto!important;transform:none!important}
+html.stack #board{display:block}
+html.stack .topbar{margin:0 calc(-1*max(12px,env(safe-area-inset-right))) 12px calc(-1*max(12px,env(safe-area-inset-left)));padding:calc(10px + env(safe-area-inset-top)) 0 10px;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--page)}
+html.stack .topbar-in{flex-direction:column;align-items:stretch;gap:10px;padding:0 max(14px,env(safe-area-inset-left))}
+html.stack .tb-left{flex-direction:column;align-items:flex-start;gap:8px}
+html.stack .eyebrow,html.stack .tb-h1,html.stack .tb-sub{white-space:normal}
+html.stack .eyebrow{flex-wrap:wrap}
+html.stack .hero-meta{flex-wrap:wrap;gap:6px 20px}
+html.stack .tb-actions{flex-wrap:wrap;justify-content:flex-start;gap:8px}
+html.stack .revnote{flex:1 1 100%;max-width:none;text-align:left;justify-content:flex-start}
+html.stack .btn,html.stack .zoomctl button{min-height:36px}
+html.stack .main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:none;grid-template-rows:none;grid-auto-rows:auto;gap:10px;height:auto;align-items:stretch}
+html.stack .main>*{grid-area:auto!important;min-width:0}
+html.stack #s-ado{order:1}
+html.stack .fund{order:2}
+html.stack #s-sub{order:3}
+html.stack #s-add{order:4}
+html.stack #s-sum{order:5}
+html.stack #s-ask{order:6}
+html.stack #s-eq{order:7}
+html.stack #s-ass{order:8}
+html.stack #s-cur{order:9}
+html.stack #s-res{order:10}
+html.stack #s-eng{order:11}
+html.stack #s-sum,html.stack #s-ask,html.stack #s-eq,html.stack #s-res,html.stack #s-eng{grid-column:1/-1!important}
+html.stack .scard{overflow:visible;padding:12px 14px 12px}
+html.stack .sc-bd,html.stack .col,html.stack .mfg-rows,html.stack .eq-left,html.stack .wins,html.stack .ask-bd{flex:none}
+html.stack .sc-bd{gap:2px}
+html.stack .ado-bd{min-height:calc(190px*var(--ts));padding:6px 2px}
+html.stack .gauge-main{height:auto}
+html.stack .gauge-main .chartbox{max-height:none;height:calc(140px*var(--ts));flex:none}
+html.stack .mrow{flex:none;min-height:calc(25px*var(--ts))}
+html.stack .fund{min-height:0}
+html.stack .fund-in{height:auto;padding:18px 18px}
+html.stack .eq-chips{grid-template-rows:none;grid-auto-rows:minmax(calc(58px*var(--ts)),auto);flex:none}
+html.stack .eq-right .chartbox{flex:none;height:190px}
+html.stack .irow{flex:none;min-height:calc(38px*var(--ts));padding:6px 7px}
+html.stack .wc-row{flex:none;padding-top:9px;padding-bottom:9px}
+html.stack .askrow{flex:none;min-height:calc(74px*var(--ts))}
+html.stack .askrow-top{padding:12px 14px}
+html.stack #s-ask .ask-bd{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html.stack .mfg-foot,html.stack .ado-foot{margin-top:6px}
+html.stack .sc-hd .note{display:none}
+html.stack .irow .rk,html.stack .irow .rs,html.stack .wc-b,html.stack .kchip .lab{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}
+html.stack .kchip .sub,html.stack .mrow .ml{white-space:normal;overflow:visible;text-overflow:clip}
+html.stack .mrow{padding-top:4px;padding-bottom:4px}
+html.stack .mrow .ml{line-height:1.2}
+html.stack .kchip{padding:9px 10px}
+html.stack .irow .rl{flex:1 1 0;min-width:0}
+html.stack .gauge-cap{white-space:nowrap}
+html.stack .mfg-hd{row-gap:6px}
+html.stack.phone .main{grid-template-columns:minmax(0,1fr)}
+html.stack.phone .hero-meta .hm:nth-child(3){display:none}
+html.stack.phone .eq-bd,html.stack.phone .two-col,html.stack.phone .sum-bd,html.stack.phone #s-ask .ask-bd{grid-template-columns:minmax(0,1fr)}
+html.stack.phone .two-col{gap:0}
+html.stack.phone .sum-bd{gap:9px}
+html.stack.phone .ado-bd{grid-template-columns:1.1fr .9fr}
+html.stack.phone .irow{min-height:44px}
+html.stack.phone .tb-actions .btn,html.stack.phone .zoomctl{flex:0 0 auto}
+html.stack.phone #fsBtn span{display:none}
+html.stack.phone .sheet{border-radius:16px;max-height:calc(100dvh - 24px)}
+html.stack.phone .ado-bd{grid-template-columns:minmax(0,1fr);gap:14px;padding:10px 2px 6px}
+html.stack.phone .gauge-main .chartbox{height:calc(128px*var(--ts))}
+html.stack.phone .gauge-side{flex-direction:row;justify-content:space-evenly;gap:8px}
+html.stack.phone .gside{flex-direction:column;align-items:center;text-align:center;gap:4px;min-width:0}
+html.stack.phone .ado-bd{min-height:0}
+html.stack.phone .mrow .ml em{display:block;margin-left:0;margin-top:1px}
+html.stack.phone .mrow.lock .ml em{display:inline;margin-left:5px}
+html.stack.phone .eq-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.stack.phone .two-col .col+.col{border-left:none;padding-left:0;border-top:.5px solid rgba(0,51,89,.06)}
+html.stack.phone .irow .pill{white-space:normal;text-align:center;max-width:42vw}
+html.stack.phone .askrow-top{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
 </style>
 </head>
 <body>
-<div id="fitwrap"><div id="board">
+<div id="fitwrap"><div id="board"><div id="revOverlay"></div>
 
 <!-- ================= TOP BAR ================= -->
 <div class="topbar"><div class="topbar-in">
   <div class="tb-left">
     <div>
-      <div class="eyebrow">Monthly Report &middot; November 2026 &middot; covers September and October</div>
+      <div class="eyebrow">Monthly Report &middot; December 2026 &middot; covers November</div>
       <div class="tb-h1">Digital Technologies at DCG</div>
       <div class="tb-sub">Office of Digital Technologies &middot; Dental College of Georgia, Augusta University</div>
     </div>
@@ -346,11 +430,11 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
   </div>
   <div class="tb-actions">
     <div class="revnote" id="revNote">
-      <span class="scr">Spotlighted items are what's new or changed since the August report, the last one presented</span>
-      <span class="prt">Items marked NEW or carrying a trend indicator changed since the August report</span>
+      <span class="scr">Spotlighted items are what's new or changed since the November report</span>
+      <span class="prt">Items marked NEW or carrying a trend indicator changed since the November report</span>
     </div>
     <button class="btn" id="revBadge">Show all</button>
-    <div class="zoomctl" role="group" aria-label="Zoom"><button id="zoomOut" title="Smaller type (Cmd/Ctrl −)" aria-label="Smaller type">&minus;</button><button id="zoomFit" title="Fill: largest type that fits (Cmd/Ctrl 0)" aria-label="Fill: largest type that fits"><span id="zoomLbl">100%</span></button><button id="zoomIn" title="Larger type (Cmd/Ctrl +)" aria-label="Larger type">+</button></div>
+    <div class="zoomctl" role="group" aria-label="Zoom"><button id="zoomOut" title="Smaller type (Cmd/Ctrl −)" aria-label="Smaller type">&minus;</button><button id="zoomFit" title="Fill: largest type that fits on one screen (Cmd/Ctrl 0)" aria-label="Fill: largest type that fits on one screen"><span id="zoomLbl">100%</span></button><button id="zoomIn" title="Larger type (Cmd/Ctrl +)" aria-label="Larger type">+</button></div>
     <button class="btn" id="fsBtn" title="Full screen (F)" aria-label="Toggle full screen"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg><span>Full screen</span></button>
     <button class="btn primary" onclick="window.print()">Export PDF</button>
   </div>
@@ -362,19 +446,19 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 <div class="scard" id="s-ado">
   <div class="sc-hd"><h2>Digital Adoption</h2></div>
   <div class="sc-bd">
-    <div class="ado-bd" tabindex="0" role="button" data-new="1" data-sheet="m-ado">
+    <div class="ado-bd" tabindex="0" role="button" data-sheet="m-ado">
       <div class="gauge-main">
         <div class="chartbox"><svg viewBox="0 0 190 132" id="gaugeSvg" preserveAspectRatio="xMidYMid meet"></svg></div>
-        <div class="gauge-cap">AS OF OCTOBER 2026</div>
+        <div class="gauge-cap">AS OF NOVEMBER 2026</div>
       </div>
       <div class="gauge-side">
         <div class="gside"><div class="gsvg"><svg viewBox="0 0 190 118" id="studSvg"></svg></div>
           <div><b>STUDENTS</b><span class="trend flat"><svg viewBox="0 0 10 10"><rect x="1.5" y="4.2" width="7" height="1.6" rx=".8" fill="currentColor"/></svg>no change</span></div></div>
         <div class="gside"><div class="gsvg"><svg viewBox="0 0 190 118" id="facSvg"></svg></div>
-          <div><b>FACULTY</b><span class="trend good"><svg viewBox="0 0 10 10"><path d="M5 1.5 L9 8.5 L1 8.5 Z" fill="currentColor"/></svg>up vs August</span></div></div>
+          <div><b>FACULTY</b><span class="trend flat"><svg viewBox="0 0 10 10"><rect x="1.5" y="4.2" width="7" height="1.6" rx=".8" fill="currentColor"/></svg>no change</span></div></div>
       </div>
     </div>
-    <div class="ado-foot">Informed estimates as of October 2026, no measured percentage yet &middot; tap for the read</div>
+    <div class="ado-foot">Informed estimates as of November 2026, no measured percentage yet &middot; tap for the read</div>
   </div>
 </div>
 
@@ -382,22 +466,22 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 <div class="scard mfg" id="s-sub" tabindex="0" role="button" data-new="1" data-sheet="m-sub">
   <div class="mfg-hd">
     <div><div class="kicker">In-house Manufacturing</div><div class="mfg-t">Subtractive</div></div>
-    <span class="mfg-badge attn"><span class="ex"></span>Designer line vacant 15 mo</span>
+    <span class="mfg-badge attn"><span class="ex"></span>Designer line vacant 16 mo</span>
   </div>
-  <div class="mfg-cols"><span>Milled and pressed &middot; Esthetic Lab</span><span>Oct</span><span>2026</span></div>
+  <div class="mfg-cols"><span>Milled and pressed &middot; Esthetic Lab</span><span>Nov</span><span>2026</span></div>
   <div class="mfg-rows">
-    <div class="mrow"><span class="ml">Crowns and bridges <em>ZrO<sub>2</sub>, LiSi<sub>2</sub></em></span><span class="mv">9</span><span class="mt">85</span></div>
-    <div class="mrow"><span class="ml">Inlays, onlays, veneers <em>LiSi<sub>2</sub></em></span><span class="mv">2</span><span class="mt">2</span></div>
-    <div class="mrow"><span class="ml">Implant crowns and abutments <em>on Ti-base</em></span><span class="mv">0</span><span class="mt">1</span></div>
-    <div class="mrow"><span class="ml">Provisionals, graduate <em>PMMA</em></span><span class="mv">14</span><span class="mt">171</span></div>
+    <div class="mrow"><span class="ml">Crowns and bridges <em>ZrO<sub>2</sub>, LiSi<sub>2</sub></em></span><span class="mv"><span class="trend bad" title="below the 2026 monthly average"><svg viewBox="0 0 10 10"><path d="M5 8.5 L9 1.5 L1 1.5 Z" fill="currentColor"/></svg></span> 7</span><span class="mt">92</span></div>
+    <div class="mrow"><span class="ml">Inlays, onlays, veneers <em>LiSi<sub>2</sub></em></span><span class="mv"><span class="trend good" title="above the 2026 monthly average"><svg viewBox="0 0 10 10"><path d="M5 1.5 L9 8.5 L1 8.5 Z" fill="currentColor"/></svg></span> 1</span><span class="mt">3</span></div>
+    <div class="mrow"><span class="ml">Implant crowns and abutments <em>on Ti-base</em></span><span class="mv"><span class="trend good" title="above the 2026 monthly average"><svg viewBox="0 0 10 10"><path d="M5 1.5 L9 8.5 L1 8.5 Z" fill="currentColor"/></svg></span> 3</span><span class="mt">4</span></div>
+    <div class="mrow"><span class="ml">Provisionals, graduate <em>PMMA</em></span><span class="mv"><span class="trend good" title="above the 2026 monthly average"><svg viewBox="0 0 10 10"><path d="M5 1.5 L9 8.5 L1 8.5 Z" fill="currentColor"/></svg></span> 23</span><span class="mt">194</span></div>
     <div class="mrow"><span class="ml">Provisionals, predoctoral</span><span class="mv z">0</span><span class="mt z">0</span></div>
-    <div class="mrow"><span class="ml">Denture base and teeth <em>milled</em></span><span class="mv">0</span><span class="mt">0</span></div>
-    <div class="mrow"><span class="ml">Wax patterns <em>digital, not in total</em></span><span class="mv">72</span><span class="mt">98</span></div>
-    <div class="mrow lock"><span class="ml"><svg class="lk" viewBox="0 0 10 10"><rect x="2" y="4.5" width="6" height="4.5" rx="1" fill="currentColor"/><path d="M3.3 4.5V3a1.7 1.7 0 0 1 3.4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Ti and CoCr frameworks <em>requires PlanMill 60 S</em></span><span class="mv"></span><span class="mt"></span></div>
-    <div class="mrow lock"><span class="ml"><svg class="lk" viewBox="0 0 10 10"><rect x="2" y="4.5" width="6" height="4.5" rx="1" fill="currentColor"/><path d="M3.3 4.5V3a1.7 1.7 0 0 1 3.4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Monolithic dentures <em>requires PlanMill 60 S</em></span><span class="mv"></span><span class="mt"></span></div>
-    <div class="mrow total"><span class="ml">All units <em><span class="trend good"><svg viewBox="0 0 10 10"><path d="M5 1.5 L9 8.5 L1 8.5 Z" fill="currentColor"/></svg></span> +25 in October</em></span><span class="mv">25</span><span class="mt">258</span></div>
+    <div class="mrow"><span class="ml">Denture base and teeth <em>milled</em></span><span class="mv z">0</span><span class="mt z">0</span></div>
+    <div class="mrow"><span class="ml">Wax patterns <em>digital, not in total</em></span><span class="mv">23</span><span class="mt">121</span></div>
+    <div class="mrow lock"><span class="ml"><svg class="lk" viewBox="0 0 10 10"><rect x="2" y="4.5" width="6" height="4.5" rx="1" fill="currentColor"/><path d="M3.3 4.5V3a1.7 1.7 0 0 1 3.4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Ti and CoCr frameworks <em>needs PlanMill 60 S</em></span><span class="mv"></span><span class="mt"></span></div>
+    <div class="mrow lock"><span class="ml"><svg class="lk" viewBox="0 0 10 10"><rect x="2" y="4.5" width="6" height="4.5" rx="1" fill="currentColor"/><path d="M3.3 4.5V3a1.7 1.7 0 0 1 3.4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Monolithic dentures <em>needs PlanMill 60 S</em></span><span class="mv"></span><span class="mt"></span></div>
+    <div class="mrow total"><span class="ml">All units <em>2026 average 27 per month</em></span><span class="mv"><span class="trend good" title="above the 2026 monthly average"><svg viewBox="0 0 10 10"><path d="M5 1.5 L9 8.5 L1 8.5 Z" fill="currentColor"/></svg></span> 34</span><span class="mt">292</span></div>
   </div>
-  <div class="mfg-foot">Esthetic Lab log, October &middot; Aug 4 to Sep 30 added 23 &middot; Production Lab at zero</div>
+  <div class="mfg-foot">Esthetic Lab log, November &middot; markers: against the 2026 monthly average &middot; Production Lab at zero</div>
 </div>
 
 <!-- ================= ADDITIVE ================= -->
@@ -406,31 +490,31 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
     <div><div class="kicker">In-house Manufacturing</div><div class="mfg-t">Additive</div></div>
     <span class="mfg-badge ok"><span class="ex"></span>Printing restored Aug 25</span>
   </div>
-  <div class="mfg-cols"><span>Printed</span><span>Sep</span><span>2026</span></div>
+  <div class="mfg-cols"><span>Printed</span><span>Nov</span><span>2026</span></div>
   <div class="mfg-rows">
-    <div class="mrow"><span class="ml">Surgical guides</span><span class="mv">19</span><span class="mt"><span class="pend" title="pending"></span></span></div>
-    <div class="mrow"><span class="ml">Models <em>diagnostic and working</em></span><span class="mv">10</span><span class="mt"><span class="pend" title="pending"></span></span></div>
-    <div class="mrow"><span class="ml">Provisionals <em>printed resin</em></span><span class="mv"><span class="pend" title="pending"></span></span><span class="mt"><span class="pend" title="pending"></span></span></div>
-    <div class="mrow"><span class="ml">Occlusal guards and splints</span><span class="mv"><span class="pend" title="pending"></span></span><span class="mt"><span class="pend" title="pending"></span></span></div>
-    <div class="mrow"><span class="ml">Denture bases, teeth, try-ins</span><span class="mv"><span class="pend" title="pending"></span></span><span class="mt"><span class="pend" title="pending"></span></span></div>
-    <div class="mrow"><span class="ml">Custom trays and bite rims</span><span class="mv"><span class="pend" title="pending"></span></span><span class="mt"><span class="pend" title="pending"></span></span></div>
-    <div class="mrow"><span class="ml">Research fixtures <em>jigs, holders, disks</em></span><span class="mv"><span class="pend" title="pending"></span></span><span class="mt"><span class="pend" title="pending"></span></span></div>
-    <div class="mrow"><span class="ml">Outreach parts <em>Family Day keychains</em></span><span class="mv">150</span><span class="mt"><span class="pend" title="pending"></span></span></div>
-    <div class="mrow lock"><span class="ml"><svg class="lk" viewBox="0 0 10 10"><rect x="2" y="2" width="2.2" height="6" rx=".6" fill="currentColor"/><rect x="5.8" y="2" width="2.2" height="6" rx=".6" fill="currentColor"/></svg>Definitive restorations <em>held pending validation</em></span><span class="mv"></span><span class="mt"></span></div>
+    <div class="mrow"><span class="ml">Surgical guides</span><span class="mv"><span class="trend avg" title="within 15% of the 2026 monthly average"><svg viewBox="0 0 10 10"><rect x="1.5" y="2.6" width="7" height="1.5" rx=".75" fill="currentColor"/><rect x="1.5" y="5.9" width="7" height="1.5" rx=".75" fill="currentColor"/></svg></span> 17</span><span class="mt">169</span></div>
+    <div class="mrow"><span class="ml">Models <em>sets, diagnostic and working</em></span><span class="mv"><span class="trend good" title="above the 2026 monthly average"><svg viewBox="0 0 10 10"><path d="M5 1.5 L9 8.5 L1 8.5 Z" fill="currentColor"/></svg></span> 11</span><span class="mt">104</span></div>
+    <div class="mrow"><span class="ml">Provisionals <em>printed resin</em></span><span class="mv"><span class="trend bad" title="none logged in November; below the 2026 monthly average"><svg viewBox="0 0 10 10"><path d="M5 8.5 L9 1.5 L1 1.5 Z" fill="currentColor"/></svg></span> 0</span><span class="mt">6</span></div>
+    <div class="mrow"><span class="ml">Occlusal guards and splints</span><span class="mv"><span class="trend avg" title="within 15% of the 2026 monthly average"><svg viewBox="0 0 10 10"><rect x="1.5" y="2.6" width="7" height="1.5" rx=".75" fill="currentColor"/><rect x="1.5" y="5.9" width="7" height="1.5" rx=".75" fill="currentColor"/></svg></span> 1</span><span class="mt">10</span></div>
+    <div class="mrow"><span class="ml">Denture bases, teeth, try-ins</span><span class="mv"><span class="trend bad" title="none logged in November; below the 2026 monthly average"><svg viewBox="0 0 10 10"><path d="M5 8.5 L9 1.5 L1 1.5 Z" fill="currentColor"/></svg></span> 0</span><span class="mt">32</span></div>
+    <div class="mrow"><span class="ml">Custom trays and bite rims</span><span class="mv"><span class="na" title="not recorded this month"></span></span><span class="mt">1</span></div>
+    <div class="mrow"><span class="ml">Research fixtures <em>jigs, holders, disks &middot; orders</em></span><span class="mv"><span class="na" title="not recorded this month"></span></span><span class="mt">4</span></div>
+    <div class="mrow"><span class="ml">Outreach parts <em>orders &middot; Family Day keychains</em></span><span class="mv"><span class="na" title="not recorded this month"></span></span><span class="mt">1</span></div>
+    <div class="mrow lock"><span class="ml"><svg class="lk" viewBox="0 0 10 10"><rect x="2" y="2" width="2.2" height="6" rx=".6" fill="currentColor"/><rect x="5.8" y="2" width="2.2" height="6" rx=".6" fill="currentColor"/></svg>Definitive restorations <em>pending validation</em></span><span class="mv"></span><span class="mt"></span></div>
     <div class="mrow lock"><span class="ml"><svg class="lk" viewBox="0 0 10 10"><rect x="2" y="4.5" width="6" height="4.5" rx="1" fill="currentColor"/><path d="M3.3 4.5V3a1.7 1.7 0 0 1 3.4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Metal frameworks <em>requires SLM printing</em></span><span class="mv"></span><span class="mt"></span></div>
-    <div class="mrow total"><span class="ml">All units</span><span class="mv">179<em style="font-weight:600;color:var(--muted)">+</em></span><span class="mt"><span class="pend" title="pending"></span></span></div>
+    <div class="mrow total"><span class="ml">All units <em>2026 average 29 per month</em></span><span class="mv"><span class="trend avg" title="within 15% of the 2026 monthly average"><svg viewBox="0 0 10 10"><rect x="1.5" y="2.6" width="7" height="1.5" rx=".75" fill="currentColor"/><rect x="1.5" y="5.9" width="7" height="1.5" rx=".75" fill="currentColor"/></svg></span> 29</span><span class="mt">322</span></div>
   </div>
-  <div class="mfg-foot">September counts shown &middot; October counts pending from the printing log &middot; tap for fleet</div>
+  <div class="mfg-foot">Markers: November against the 2026 monthly average &middot; orders not in total</div>
 </div>
 
 <!-- ================= FUND ================= -->
-<div class="fund" tabindex="0" role="button" data-new="1" data-sheet="m-fund">
+<div class="fund" tabindex="0" role="button" data-sheet="m-fund">
   <div class="fund-in">
     <div>
       <span class="fund-pill">Expendable</span>
       <div class="fund-n" style="margin-top:8px">$39,415.73</div>
-      <div class="fund-cap">Available Balance &middot; October pending</div>
-      <div style="margin-top:5px"><span class="trend flat" style="color:var(--silver-lt)"><svg viewBox="0 0 10 10"><rect x="1.5" y="4.2" width="7" height="1.6" rx=".8" fill="currentColor"/></svg>last reported, no change</span></div>
+      <div class="fund-cap">Available Balance &middot; December report</div>
+      <div style="margin-top:5px"><span class="trend flat" style="color:var(--silver-lt)"><svg viewBox="0 0 10 10"><rect x="1.5" y="4.2" width="7" height="1.6" rx=".8" fill="currentColor"/></svg>no change since November</span></div>
     </div>
     <div class="fund-r">
       <div class="fname">DCG Digital Dentistry Support Fund</div>
@@ -458,8 +542,8 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
         <div class="kchip" tabindex="0" role="button" data-sheet="m-sens"><div><div class="n">73</div><div class="lab">Digital Sensors</div><div class="sub">Radiography</div></div><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div>
       </div>
       <div class="eq-rows">
-        <div class="irow" tabindex="0" role="button" data-sheet="m-itline"><div class="rl"><div class="rk">Dedicated IT Line</div><div class="rs">Chairside support during patient care</div></div><div class="rr"><span class="pill dev">In Development</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
-        <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-eqnote"><div class="rl"><div class="rk">Equipment Note</div><div class="rs">Center inventory confirmed in the proposal &middot; Viso incoming</div></div><div class="rr"><span class="pill plan">Carried</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+        <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-itline"><div class="rl"><div class="rk">Dedicated IT Line</div><div class="rs">Chairside clinical support</div></div><div class="rr"><span class="pill plan">No update since June</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+        <div class="irow" tabindex="0" role="button" data-sheet="m-eqnote"><div class="rl"><div class="rk">Equipment Note</div><div class="rs">Inventory confirmed &middot; Viso incoming</div></div><div class="rr"><span class="pill plan">Carried</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
       </div>
     </div>
     <div class="eq-right">
@@ -474,11 +558,10 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
   <div class="sc-hd"><h2>Assessment Tech</h2></div>
   <div class="sc-bd" style="gap:5px">
     <div class="irow" tabindex="0" role="button" data-sheet="m-compare"><div class="rl"><div class="rk">Compare Stations</div><div class="rs g">Simulation Lab</div></div><div class="rr"><span class="rn">114</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
-    <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-brass"><div class="rl"><div class="rk">Compare in Research</div><div class="rs g">Brasseler bur study</div></div><div class="rr"><span class="pill nw">New</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+    <div class="irow" tabindex="0" role="button" data-sheet="m-brass"><div class="rl"><div class="rk">Compare in Research</div><div class="rs g">Brasseler bur study</div></div><div class="rr"><span class="pill live">Ongoing</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
     <div class="irow" tabindex="0" role="button" data-sheet="m-haptic"><div class="rl"><div class="rk">Haptic Simulators</div><div class="rs">Preclinical assessment</div></div><div class="rr"><span class="rn">3</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
-    <div class="irow" tabindex="0" role="button" data-sheet="m-gradefx"><div class="rl"><div class="rk">Grade FX</div><div class="rs">Rubric-based grading</div></div><div class="rr"><span class="pill live">Functional</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
-    <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-undercut"><div class="rl"><div class="rk">QA Undercut Finder</div><div class="rs g">Grade FX &middot; bridge path check</div></div><div class="rr"><span class="pill nw">New</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
-    <div class="irow" tabindex="0" role="button" data-sheet="m-gradefxp"><div class="rl"><div class="rk">Grade FX+</div><div class="rs">Machine learning tier</div></div><div class="rr"><span class="pill dev">In Development</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+    <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-gradefx"><div class="rl"><div class="rk">Grade FX</div><div class="rs g">Whole RSFX 5311 class &middot; Nov 12</div></div><div class="rr"><span class="pill nw">New</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+    <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-gradefxp"><div class="rl"><div class="rk">Grade FX+</div><div class="rs">Class scans collected &middot; own model</div></div><div class="rr"><span class="pill dev">In Development</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
   </div>
 </div>
 
@@ -486,10 +569,11 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 <div class="scard" id="s-cur">
   <div class="sc-hd"><h2>Curriculum</h2></div>
   <div class="sc-bd" style="gap:5px">
+    <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-series"><div class="rl"><div class="rk">Digital Impression Series</div><div class="rs g">Scanning in six parts &middot; five courses</div></div><div class="rr"><span class="pill nw">New</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
     <div class="irow" tabindex="0" role="button" data-sheet="m-hours"><div class="rl"><div class="rk">Digital Contact Hours</div><div class="rs">3.0% of the curriculum</div></div><div class="rr"><span class="rn">67.8</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
     <div class="irow" tabindex="0" role="button" data-sheet="m-hyg"><div class="rl"><div class="rk">Hygiene Competency</div><div class="rs g">Already implemented</div></div><div class="rr"><span class="rn">2027</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
-    <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-micro"><div class="rl"><div class="rk">Micro-Credential</div><div class="rs">Restorative Sciences trainers</div></div><div class="rr"><span class="pill live">Finalized</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
-    <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-gateway"><div class="rl"><div class="rk">Gateway Exam</div><div class="rs g">This office &middot; Apr 28, 2027</div></div><div class="rr"><span class="pill nw">New</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+    <div class="irow" tabindex="0" role="button" data-sheet="m-micro"><div class="rl"><div class="rk">Micro-Credential</div><div class="rs">Restorative Sciences trainers</div></div><div class="rr"><span class="pill live">Finalized</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+    <div class="irow" tabindex="0" role="button" data-sheet="m-gateway"><div class="rl"><div class="rk">Gateway Exam</div><div class="rs g">This office &middot; Apr 28, 2027</div></div><div class="rr"><span class="pill plan">Scheduled</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
     <div class="irow" tabindex="0" role="button" data-sheet="m-autech"><div class="rl"><div class="rk">Augusta Tech Partnership</div><div class="rs">Design and manufacturing</div></div><div class="rr"><span class="pill live">Approved</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
   </div>
 </div>
@@ -498,11 +582,12 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 <div class="scard" id="s-res">
   <div class="sc-hd"><h2>Research, Scholarship &amp; IP</h2><span class="note">Tap for the full detail</span></div>
   <div class="sc-bd" style="gap:4px">
-    <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-manu"><div class="rl"><div class="rk">Digital Tech Manuscripts</div><div class="rs g"><span class="trend good"><svg viewBox="0 0 10 10"><path d="M5 1.5 L9 8.5 L1 8.5 Z" fill="currentColor"/></svg></span> 3 published, 1 accepted, 1 revision, 2 submitted, 1 in progress</div></div><div class="rr"><span class="rn">8</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
-    <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-stud"><div class="rl"><div class="rk">Student Scholarship</div><div class="rs g">3 Inside Dentistry papers &middot; ADEA 2027 abstracts accepted</div></div><div class="rr"><span class="pill nw">New</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
-    <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-alp"><div class="rl"><div class="rk">Adaptive Learning Platform</div><div class="rs">AU hosting request filed Oct 29 &middot; no answer yet</div></div><div class="rr"><span class="pill dev">Pending IT</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+    <div class="irow" tabindex="0" role="button" data-sheet="m-manu"><div class="rl"><div class="rk">Digital Tech Manuscripts</div><div class="rs g">3 published, 1 accepted, 1 revision, 2 submitted, 1 in progress</div></div><div class="rr"><span class="rn">8</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+    <div class="irow" tabindex="0" role="button" data-sheet="m-stud"><div class="rl"><div class="rk">Student Scholarship</div><div class="rs g">3 Inside Dentistry papers &middot; ADEA 2027 abstracts accepted</div></div><div class="rr"><span class="pill live">Published</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+    <div class="irow" tabindex="0" role="button" data-sheet="m-alp"><div class="rl"><div class="rk">Adaptive Learning Platform</div><div class="rs">AU hosting request filed Oct 29 &middot; no answer yet</div></div><div class="rr"><span class="pill dev">Pending IT</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
     <div class="irow" tabindex="0" role="button" data-sheet="m-gies"><div class="rl"><div class="rk">ADEA Gies Foundation Grant</div><div class="rs g">Awarded &middot; AI-Enhanced 3D Manuals</div></div><div class="rr"><span class="rn">$38,000</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
-    <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-sedr"><div class="rl"><div class="rk">SeDR 2027 Submission Platform</div><div class="rs g">Live &middot; Power Automate, M365 end to end</div></div><div class="rr"><span class="pill nw">New</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+    <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-sedr"><div class="rl"><div class="rk">SeDR 2027 Submission and Review</div><div class="rs g">Both live on M365 &middot; abstract review to Feb 10</div></div><div class="rr"><span class="pill nw">New</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+    <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-bigmouth"><div class="rl"><div class="rk">BigMouth Consortium</div><div class="rs">Waiting on UTHealth quotation &middot; then signatures, IRB</div></div><div class="rr"><span class="pill dev">In Progress</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
     <div class="irow" tabindex="0" role="button" data-sheet="m-ip"><div class="rl"><div class="rk">IP Portfolio &amp; Textbook</div><div class="rs">1 granted &middot; 3 applying &middot; 2 planned &middot; Phillips Ch. 15</div></div><div class="rr"><span class="rn">6</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
   </div>
 </div>
@@ -512,37 +597,35 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
   <div class="sc-hd"><h2>Engagement &amp; Outreach</h2><span class="note">Tap any row</span></div>
   <div class="sc-bd two-col">
     <div class="col">
-      <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-famday"><div class="rl"><div class="rk">Family Day</div><div class="rs g">150 keychains printed &middot; Sept 19</div></div><div class="rr"><span class="pill nw">New</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
-      <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-iadr"><div class="rl"><div class="rk">IADR/AADOCR 2027 Booth</div><div class="rs g">Complimentary &middot; Minneapolis, March</div></div><div class="rr"><span class="pill nw">New</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
-      <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-advoc"><div class="rl"><div class="rk">Dental Access Advocacy</div><div class="rs g">Dental deserts dashboard &middot; Hill Day</div></div><div class="rr"><span class="pill nw">New</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
-      <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-hinman"><div class="rl"><div class="rk">Hinman 2028</div><div class="rs g">Scientific program &middot; membership vote Jan</div></div><div class="rr"><span class="pill nw">New</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+      <div class="irow" tabindex="0" role="button" data-sheet="m-famday"><div class="rl"><div class="rk">Family Day</div><div class="rs g">150 keychains printed &middot; Sept 19</div></div><div class="rr"><span class="pill live">Delivered</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+      <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-iadr"><div class="rl"><div class="rk">IADR/AADOCR Booth</div><div class="rs">Renewal &middot; staffing &middot; travel</div></div><div class="rr"><span class="pill dev">Question</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+      <div class="irow" tabindex="0" role="button" data-sheet="m-advoc"><div class="rl"><div class="rk">Dental Access Advocacy</div><div class="rs g">Dental deserts dashboard &middot; Hill Day</div></div><div class="rr"><span class="pill live">Active</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+      <div class="irow" tabindex="0" role="button" data-sheet="m-hinman"><div class="rl"><div class="rk">Hinman 2028</div><div class="rs g">Scientific program</div></div><div class="rr"><span class="pill plan">Vote in Jan</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
     </div>
     <div class="col">
-      <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-etc"><div class="rl"><div class="rk">ETT Club</div><div class="rs">Advisor goals filed &middot; Brazil visit</div></div><div class="rr"><span class="pill live">Active</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+      <div class="irow" tabindex="0" role="button" data-sheet="m-etc"><div class="rl"><div class="rk">ETT Club</div><div class="rs">Advisor goals filed &middot; Brazil visit</div></div><div class="rr"><span class="pill live">Active</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
       <div class="irow" tabindex="0" role="button" data-sheet="m-survey"><div class="rl"><div class="rk">Faculty Survey</div><div class="rs">Open since May</div></div><div class="rr"><span class="pill dev">Low Response</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
-      <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-pace"><div class="rl"><div class="rk">Paceline 5K, first DCG team</div><div class="rs g">25 members &middot; $5,227 raised &middot; Oct 4</div></div><div class="rr"><span class="pill nw">New</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
-      <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-collab"><div class="rl"><div class="rk">Office Collaborations</div><div class="rs g">CODA &middot; APC &middot; scheduling &middot; AAL app</div></div><div class="rr"><span class="rn">8</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+      <div class="irow" tabindex="0" role="button" data-sheet="m-pace"><div class="rl"><div class="rk">Paceline 5K, first DCG team</div><div class="rs g">25 members &middot; Oct 4</div></div><div class="rr"><span class="rn">$5,227</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
+      <div class="irow" tabindex="0" role="button" data-new="1" data-sheet="m-collab"><div class="rl"><div class="rk">Office Collaborations</div><div class="rs g">RS Schedule &middot; MERIT &middot; scanning &middot; Pediatrics</div></div><div class="rr"><span class="rn">13</span><div class="chev"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></div></div></div>
     </div>
   </div>
 </div>
 
 <!-- ================= EXEC SUMMARY ================= -->
 <div class="scard" id="s-sum">
-  <div class="sc-hd"><h2>Executive Summary</h2><span class="note">Four wins, four concerns &middot; tap for full text</span></div>
+  <div class="sc-hd"><h2>Executive Summary</h2><span class="note">Three wins, three concerns &middot; tap for full text</span></div>
   <div class="sc-bd sum-bd">
     <div class="wins" tabindex="0" role="button" data-new="1" data-sheet="m-wins">
       <div class="wc-hd win">Wins</div>
-      <div class="wc-row"><div class="wc-n">1</div><div class="wc-b">Printing restored Aug 25; 150 Family Day keychains made in house</div></div>
-      <div class="wc-row"><div class="wc-n">2</div><div class="wc-b">SeDR 2027 submission platform live end to end on Microsoft 365</div></div>
-      <div class="wc-row"><div class="wc-n">3</div><div class="wc-b">Grade FX gains the QA Undercut Finder for bridge preparations</div></div>
-      <div class="wc-row"><div class="wc-n">4</div><div class="wc-b">Paceline: first DCG team, 25 members, $5,227 for cancer research</div></div>
+      <div class="wc-row"><div class="wc-n">1</div><div class="wc-b">Grade FX used by the whole RSFX 5311 class for the first time, November 12</div></div>
+      <div class="wc-row"><div class="wc-n">2</div><div class="wc-b">SeDR 2027 submission and committee review live end to end on Microsoft 365</div></div>
+      <div class="wc-row"><div class="wc-n">3</div><div class="wc-b">RS Schedule 1.0 demoed November 4; approved to go to a working version</div></div>
     </div>
     <div class="wins concern" tabindex="0" role="button" data-new="1" data-sheet="m-cons">
       <div class="wc-hd con">Concerns</div>
-      <div class="wc-row"><div class="wc-n">1</div><div class="wc-b">CAD designer and milling technician unfilled, with a Jan 1 opening now attached</div></div>
-      <div class="wc-row"><div class="wc-n">2</div><div class="wc-b">AU hosting request for the adaptive learning platform unanswered; VPS paid out of pocket</div></div>
-      <div class="wc-row"><div class="wc-n">3</div><div class="wc-b">Faculty survey response still low</div></div>
-      <div class="wc-row"><div class="wc-n">4</div><div class="wc-b">GDA survey response low: print magazine only; $2K listserv fee would reach members</div></div>
+      <div class="wc-row"><div class="wc-n">1</div><div class="wc-b">Unresolved support: AU hosting unanswered since Oct 29, IT line silent since June, surveys still low</div></div>
+      <div class="wc-row"><div class="wc-n">2</div><div class="wc-b">Center: announcement waits on HR reporting lines; designer line vacant 16 months; the Office has no budget</div></div>
+      <div class="wc-row"><div class="wc-n">3</div><div class="wc-b">Exam integrity: more COPE violations during examinations; lockdown browser is easy to circumvent</div></div>
     </div>
   </div>
 </div>
@@ -551,15 +634,14 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 <div class="scard" id="s-ask" style="background:transparent;box-shadow:none;padding:0">
   <div class="sc-hd" style="padding:0 2px"><h2>Asks</h2><span class="note">Tap for structure</span></div>
   <div class="ask-bd">
-    <div class="askrow" tabindex="0" role="button" data-new="1" data-sheet="m-ask1"><div class="askrow-top"><span class="ask-pill">Ask 1</span><span class="askrow-t">Open the Center on January 1, 2027<small>Plan built with Dr. Riquieri after meetings with Drs. Thompson, Assaf, and the Dean &middot; <b>six decisions by December 1</b> &middot; CAD/CAM designer is the first hire</small></span><span class="askrow-chev"><svg viewBox="0 0 10 10" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></span></div></div>
-    <div class="askrow" tabindex="0" role="button" data-new="1" data-sheet="m-ask2"><div class="askrow-top"><span class="ask-pill">Ask 2</span><span class="askrow-t">Institutional hosting and IT support for in-house digital tools<small>ServiceNow request filed Oct 29 for the adaptive learning platform &middot; Grade FX, CODA, SeDR, dashboards still on personal accounts</small></span><span class="askrow-chev"><svg viewBox="0 0 10 10" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></span></div></div>
+    <div class="askrow" tabindex="0" role="button" data-new="1" data-sheet="m-ask1"><div class="askrow-top"><span class="ask-pill">Ask 1</span><span class="askrow-t">Open the Center at the beginning of 2027<small>Proposal delivered &middot; operations being set with Robert, Stephen, and Shawn &middot; <b>announcement follows HR on the reporting lines</b> &middot; designer posting is next</small></span><span class="askrow-chev"><svg viewBox="0 0 10 10" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></span></div></div>
+    <div class="askrow" tabindex="0" role="button" data-new="1" data-sheet="m-ask2"><div class="askrow-top"><span class="ask-pill">Ask 2</span><span class="askrow-t">An operating budget and cost center for the Office<small>The Office has never had a budget &middot; discussed with Stephen &middot; <b>Fund 212027 is the only money it directs</b> &middot; in-house tools still on personal accounts</small></span><span class="askrow-chev"><svg viewBox="0 0 10 10" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2 L6.5 5 L3.5 8"/></svg></span></div></div>
   </div>
 </div>
 
 </div><!-- /main -->
 </div><!-- /board --></div><!-- /fitwrap -->
 
-<div id="revOverlay"></div>
 
 <div class="ovl" id="ovl" aria-hidden="true">
   <div class="sheet" id="sheet" role="dialog" aria-modal="true">
@@ -571,11 +653,11 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 <!-- ================= SHEET STORE ================= -->
 <div id="store">
 
-<div data-id="m-ado" data-eyebrow="Digital Adoption" data-title="Adoption bands, September 2026">
+<div data-id="m-ado" data-eyebrow="Digital Adoption" data-title="Adoption bands, November 2026">
   <div class="dsep"></div>
-  <p style="font-size:13.5px;color:var(--desc);line-height:1.65;font-weight:400">Adoption is reported across three bands. Student adoption is unchanged. Faculty adoption <b style="color:var(--navy);font-weight:600">moved up slightly again</b> this period and remains the primary constraint on the overall figure.</p>
-  <div class="alert"><div class="ah">Why the faculty needle moved</div><div class="ab">More faculty are reporting scanner use directly to the office, <b>mostly in the faculty practice</b>. In the Simulation Lab, scanner use rose sharply while <b>complaints fell</b>, an inverse relationship that signals the workflow is settling in. Faculty are also expressing more interest in training and in the micro-credential.</div></div>
-  <p style="font-size:12.5px;color:var(--muted);line-height:1.65;font-weight:400;margin-top:12px">Positions are informed estimates as of September 2026. No measured percentage is available. A measured figure, drawn from Romexis and Formlabs usage logs against available capacity, is planned for future reports. The faculty survey and the micro-credential program remain the active levers.</p>
+  <p style="font-size:13.5px;color:var(--desc);line-height:1.65;font-weight:400">Adoption is reported across three bands. <b style="color:var(--navy);font-weight:600">Both needles hold this period.</b> Faculty adoption remains the primary constraint on the overall figure.</p>
+  <div class="alert"><div class="ah">Two signals, opposite directions</div><div class="ab"><b>Up:</b> RSOC 5311 intraoral scanning ran with strong student feedback and more faculty taking part, and the whole RSFX 5311 class scanned and self-checked preparations in Grade FX on November 12. <b>Down:</b> slow scanner software performance is reported across clinics and discourages use; a plan with IT is in progress (see Office Collaborations).</div></div>
+  <p style="font-size:12.5px;color:var(--muted);line-height:1.65;font-weight:400;margin-top:12px">Positions are informed estimates as of November 2026. No measured percentage is available. A measured figure, drawn from Romexis and Formlabs usage logs against available capacity, is planned for future reports. The faculty survey and the micro-credential program remain the active levers.</p>
 </div>
 
 <div data-id="m-sub" data-eyebrow="In-house Manufacturing · Subtractive" data-title="Milling and pressing, history and staffing">
@@ -587,7 +669,15 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
   <div class="drow"><span class="k">July 3 to August 3 <em>10 zirconia bridge units, 4 corrections, 2 pressed e.max</em></span><span class="v">16</span></div>
   <div class="drow"><span class="k">August 4 to September 30 <em>2 milled e.max, 19 pressed and layered e.max, 2 zirconia corrections; 0 milled provisionals</em></span><span class="v g">23</span></div>
   <div class="drow"><span class="k">October <em>9 crowns and bridges, 2 inlays, onlays and veneers, 14 milled provisionals; 72 digital wax patterns not counted</em></span><span class="v g">25</span></div>
-  <div class="drow"><span class="k"><b>2026 to date</b> <em>85 crowns and bridges, 2 inlays and onlays, 1 implant crown, 171 milled provisionals</em></span><span class="v g">258</span></div>
+  <div class="drow"><span class="k">November <em>7 crowns and bridges, 1 inlay, 3 implant crowns, 23 provisionals; 23 wax patterns and 10 corrections not counted</em></span><span class="v g">34</span></div>
+  <div class="drow"><span class="k"><b>2026 to date</b> <em>92 crowns and bridges, 3 inlays, onlays and veneers, 4 implant crowns, 194 milled provisionals</em></span><span class="v g">292</span></div>
+  <div class="dh mt">November against the 2026 monthly average</div>
+  <div class="drow"><span class="k">All units <em>292 units over 11 months</em></span><span class="v g">34 vs 26.5 &middot; above</span></div>
+  <div class="drow"><span class="k">Crowns and bridges <em>92 over 11 months</em></span><span class="v">7 vs 8.4 &middot; below</span></div>
+  <div class="drow"><span class="k">Provisionals, graduate <em>194 over 11 months</em></span><span class="v g">23 vs 17.6 &middot; above</span></div>
+  <div class="drow"><span class="k">Implant crowns and abutments <em>4 over 11 months</em></span><span class="v g">3 vs 0.4 &middot; above</span></div>
+  <div class="drow"><span class="k">Inlays, onlays, veneers <em>3 over 11 months</em></span><span class="v g">1 vs 0.3 &middot; above</span></div>
+  <div class="dnote"><b>How to read it.</b> Each output is compared with its 2026 monthly average: above when more than 15% over it, below when more than 15% under it, on average (the equals sign) in between. Small counts move easily; one extra implant crown is enough to read as above.</div>
   <div class="dh mt">August 4 to September 30, line items</div>
   <div class="drow"><span class="k">08/12 &middot; Crown #2, milled e.max <em>Bulford</em></span><span class="v">2</span></div>
   <div class="drow"><span class="k">08/12 &middot; Crowns 20 to 28, pressed e.max <em>Avendano</em></span><span class="v">9</span></div>
@@ -595,7 +685,7 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
   <div class="drow"><span class="k">09/04 &middot; Crowns 21 to 30, layered e.max <em>Castillo</em></span><span class="v">10</span></div>
   <div class="drow"><span class="k">09/17 &middot; Correction #3, zirconia <em>Boyce</em></span><span class="v">1</span></div>
   <div class="dnote">Source: Esthetic Lab log, residents and faculty. Conventional work is excluded: <b>172 units</b> this period (handmade wax-ups, shell and handmade temporaries, putty matrices, acrylic flips). The one digital wax-up in 2026 (26 units, June 23) is listed under wax patterns and not counted in the total. The Production Lab, which serves predoctoral cases, remains at zero. October 2 entries carry to the next report.</div>
-  <div class="alert red"><div class="ah">Capacity Risk</div><div class="ab"><b>Predoctoral in-house crown production remains at zero.</b> The CAD/CAM designer line has now been open for <b>15 months</b>, since August 2025, and the milling technician role is unfilled. The Center plan (Ask 1) asks for the designer to be posted by November 14. Without either role, the four milling units and the PlanCAD and exocad licenses sit idle for predoctoral cases, and milling requests from faculty and residents go unserved.</div></div>
+  <div class="alert red"><div class="ah">Capacity Risk</div><div class="ab"><b>Predoctoral in-house crown production remains at zero.</b> The CAD/CAM designer line has now been open for <b>16 months</b>, since August 2025, and the milling technician role is unfilled. Posting the designer is the next step once HR settles the Center reporting lines (Ask 1). Without either role, the four milling units and the PlanCAD and exocad licenses sit idle for predoctoral cases, and milling requests from faculty and residents go unserved.</div></div>
   <div class="dh mt">Fabrication demand</div>
   <div class="dnote" style="margin-top:0">A steady <b>4 to 5 fabrication requests per week</b> continue to arrive from faculty, residents, and research groups. Since Emma's return on August 25 the <b>printing requests are being served</b>. The <b>milling requests are not</b>, because there is no one to run the mills. Examples carried from August: the Diagnostic Sciences occlusal device workflow, the pediatric space maintainer pilot, Grad Pros denture resins, and the NIH R03 mouse palatal appliances.</div>
   <div class="dh mt">Not available</div>
@@ -604,9 +694,29 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
   <div class="alert quiet"><div class="ah">Predoctoral milling opportunity</div><div class="ab">Give <b>full credit for milling a resin composite block and luting with glass ionomer</b> as a long-term provisional, and increase lithium disilicate inlays and onlays. Both use capacity that is already installed and paid for.</div></div>
 </div>
 
-<div data-id="m-add" data-eyebrow="In-house Manufacturing · Additive" data-title="Printing restored, fleet and outputs">
+<div data-id="m-add" data-eyebrow="In-house Manufacturing · Additive" data-title="Printing, fleet and outputs">
   <div class="dsep"></div>
-  <div class="alert" style="margin-top:0"><div class="ah">Printing restored</div><div class="ab">Emma, the 3D printing technician, <b>returned from leave on August 25</b> and in-house printing resumed immediately. September output from her log: <b>19 surgical guides</b>, <b>10 sets of models</b>, and <b>about 150 Family Day keychains</b>. Research fixtures (including resin composite disks for the dental materials lab), provisionals, dentures, and the 2026 totals are being confirmed for the November report.</div></div>
+  <div class="dh">Units per month against the 2026 average</div>
+  <div class="chartbox"><svg viewBox="0 0 700 190" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Printed units per month against the 2026 average"><rect x="70" y="64.7" width="86" height="85.3" rx="4" fill="#A5ACAF"/><text x="113" y="57.7" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="13" fill="#003359">28.9</text><text x="113" y="166" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="600" font-size="10.5" letter-spacing=".6" fill="#4f5d66">JAN TO AUG</text><text x="113" y="179" text-anchor="middle" font-family="Source Sans 3, Arial, sans-serif" font-size="10.5" fill="#7b878f">avg / mo</text><rect x="218" y="64.5" width="86" height="85.5" rx="4" fill="#003359"/><text x="261" y="57.5" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="13" fill="#003359">29</text><text x="261" y="166" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="600" font-size="10.5" letter-spacing=".6" fill="#4f5d66">SEP</text><rect x="366" y="52.7" width="86" height="97.3" rx="4" fill="#003359"/><text x="409" y="45.7" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="13" fill="#003359">33</text><text x="409" y="166" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="600" font-size="10.5" letter-spacing=".6" fill="#4f5d66">OCT</text><rect x="514" y="64.5" width="86" height="85.5" rx="4" fill="#003359"/><text x="557" y="57.5" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="13" fill="#003359">29</text><text x="557" y="166" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="600" font-size="10.5" letter-spacing=".6" fill="#4f5d66">NOV</text><line x1="56" y1="63.6" x2="680" y2="63.6" stroke="#44D62C" stroke-width="1.6" stroke-dasharray="5 4"/><text x="680" y="57.6" text-anchor="end" font-family="Montserrat, Arial, sans-serif" font-weight="600" font-size="10.5" fill="#2a8f1b">AVG 29.3</text><line x1="56" y1="150" x2="680" y2="150" stroke="rgba(0,51,89,.18)" stroke-width="1"/></svg></div>
+  <div class="dh mt">November against the 2026 monthly average</div>
+  <div class="drow"><span class="k">All units <em>322 units over 11 months</em></span><span class="v">29 vs 29.3 &middot; on average</span></div>
+  <div class="drow"><span class="k">Surgical guides <em>169 over 11 months</em></span><span class="v">17 vs 15.4 &middot; on average</span></div>
+  <div class="drow"><span class="k">Models <em>104 sets over 11 months</em></span><span class="v g">11 vs 9.5 &middot; above</span></div>
+  <div class="drow"><span class="k">Occlusal guards and splints <em>10 over 11 months</em></span><span class="v">1 vs 0.9 &middot; on average</span></div>
+  <div class="drow"><span class="k">Denture bases, teeth, try-ins <em>32 over 11 months; none logged in October or November</em></span><span class="v">0 vs 2.9 &middot; below</span></div>
+  <div class="drow"><span class="k">Provisionals <em>6 over 11 months; none logged in November</em></span><span class="v">0 vs 0.5 &middot; below</span></div>
+  <div class="dnote"><b>How to read it.</b> Each month is compared with the 2026 monthly average for that output: above when more than 15% over it, below when more than 15% under it, on average (the equals sign) in between. The average covers January to November and so includes the weeks printing was paused. September had 29 units, October 33, November 29. A typical range, lowest to highest month, will be added once six months are logged one by one.</div>
+  <div class="dh mt">2026 to date, January to November</div>
+  <div class="drow"><span class="k">Surgical guides</span><span class="v">169</span></div>
+  <div class="drow"><span class="k">Models <em>sets</em></span><span class="v">104</span></div>
+  <div class="drow"><span class="k">Denture bases, teeth, try-ins</span><span class="v">32</span></div>
+  <div class="drow"><span class="k">Occlusal guards and splints</span><span class="v">10</span></div>
+  <div class="drow"><span class="k">Provisionals <em>printed resin</em></span><span class="v">6</span></div>
+  <div class="drow"><span class="k">Custom trays and bite rims</span><span class="v">1</span></div>
+  <div class="drow"><span class="k">Research fixtures <em>jigs, holders, disks</em></span><span class="v">4 orders</span></div>
+  <div class="drow"><span class="k">Outreach parts <em>Family Day keychains</em></span><span class="v">1 order</span></div>
+  <div class="drow" style="font-weight:600"><span class="k">All units</span><span class="v">322</span></div>
+  <div class="dnote">Source: Emma Bailey's printing log, December 1. Lines left blank in the log for November show a dash on the card. Research and outreach work is logged as orders, not units, and is not included in the unit total. Emma returned from leave on August 25.</div>
   <div class="dh mt">Fleet</div>
   <div class="drow"><span class="k">Form 4BL <em>large format, new 2026</em></span><span class="v g">1</span></div>
   <div class="drow"><span class="k">Form 4B <em>new 2026</em></span><span class="v g">1</span></div>
@@ -623,10 +733,11 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 
 <div data-id="m-fund" data-navy="1" data-eyebrow="DCG Digital Dentistry Support Fund" data-title="Fund 212027">
   <div class="dsep"></div>
-  <div class="drow"><span class="k">Balance, August report</span><span class="v">$39,415.73</span></div>
-  <div class="drow"><span class="k">Balance, September</span><span class="v">$39,415.73</span></div>
-  <div class="drow"><span class="k">Change vs August</span><span class="v">$0.00</span></div>
+  <div class="drow"><span class="k">Balance, November report</span><span class="v">$39,415.73</span></div>
+  <div class="drow"><span class="k">Balance, December report</span><span class="v">$39,415.73</span></div>
+  <div class="drow"><span class="k">Change</span><span class="v">$0.00</span></div>
   <div class="dnote">Expendable fund in the Dean's Office area. Supports 3D printing and modeling, intraoral scanning and digital impressions, and computer-assisted implant planning and guided surgery. Signatory R. Pacheco.</div>
+  <div class="dnote"><b>This fund is the only money the Office directs.</b> The Office of Digital Technologies has no operating budget and no cost center (Ask 2).</div>
 </div>
 
 <div data-id="m-scan" data-eyebrow="Equipment &amp; Infrastructure" data-title="46 Intraoral Scanners">
@@ -686,9 +797,11 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 </div>
 
 <div data-id="m-itline" data-eyebrow="Equipment &amp; Infrastructure" data-title="Dedicated IT Line">
-  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill dev">In Development</span></div>
-  <div class="dh">Clinical support</div>
-  <div class="dnote">A separate dial number for clinical faculty, students, and staff needing <b>immediate IT help with scanners, sensors, and workstations during patient care</b>.</div>
+  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill plan">No update since June</span></div>
+  <div class="dh">Status</div>
+  <div class="dnote" style="margin-top:0"><b>No update has reached the Office since the end of June.</b> Carried into Concern 1.</div>
+  <div class="dh mt">Clinical support</div>
+  <div class="dnote" style="margin-top:0">A separate dial number for clinical faculty, students, and staff needing <b>immediate IT help with scanners, sensors, and workstations during patient care</b>.</div>
   <div class="dnote">Equipment that cannot be supported in the moment is equipment that stops being used. This is a direct lever on utilization.</div>
 </div>
 
@@ -705,7 +818,7 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 </div>
 
 <div data-id="m-brass" data-eyebrow="Assessment Technology" data-title="Compare in Sponsored Research">
-  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill nw">New</span></div>
+  <div class="dsep"></div>
   <div class="dh">Brasseler-funded bur study</div>
   <div class="dnote" style="margin-top:0">A proposed Brasseler-funded study compares the <b>Winter depth-limiting bur series</b> against a standard bur kit for full-contour zirconia preparations on tooth #12, conducted with D2 students. The protocol relies on <b>Planmeca Compare and PrepCheck</b> as the evaluation tool, which places this office's assessment infrastructure inside sponsored research.</div>
   <div class="drow" style="margin-top:10px"><span class="k">Protocol author and point of contact</span><span class="v">Dr. Clary</span></div>
@@ -719,21 +832,31 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
   <div class="dnote">Supports preclinical skill development and assessment alongside the Compare stations.</div>
 </div>
 
-<div data-id="m-gradefx" data-eyebrow="Assessment Technology" data-title="Grade FX">
-  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill live">Functional</span></div>
-  <div class="dh">What it does</div>
-  <div class="dnote">Evaluates student preparations against the program's <b>actual course rubric and criteria</b>. Planmeca Compare provides geometric overlays but does not grade to program-specific rubrics. Grade FX closes that gap.</div>
-  <div class="dnote"><b>In-house developed intellectual property</b>, not a vendor tool. Currently hosted on a personal GitHub account (see Ask 2).</div>
+<div data-id="m-gradefx" data-eyebrow="Assessment Technology" data-title="Grade FX, first use by a whole class">
+  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill nw">New</span> <span class="pill live">In class use</span></div>
+  <div class="dh">November 12, RSFX 5311</div>
+  <div class="dnote" style="margin-top:0">In the last teaching session before the practical, <b>every student</b> graded a de-identified #3 zirconia preparation from the previous class against the clean rubric, scanned it, checked it in Grade FX, and sent the scan to the Office through the tool. Each student then did the same with their own preparation. It ran without a failure.</div>
+  <div class="dh mt">What changed in November</div>
+  <div class="drow"><span class="k">Versions shipped <em>two weeks of daily builds, version shown in the top bar</em></span><span class="v">v1.10 to v1.48</span></div>
+  <div class="drow"><span class="k">Preparations supported <em>RSFX 5311 Practicals 1 to 3 and 4 to 6, read against the course rubric wording</em></span><span class="v">#30 gold, #3 zirconia</span></div>
+  <div class="drow"><span class="k">Occlusal clearance <em>measured against the standard opposing arch, seven sites per tooth; toggle to reduction</em></span><span class="v g">Added</span></div>
+  <div class="drow"><span class="k">Convergence, functional cusp bevel, margin width, cavosurface angle <em>estimated by the tool, adjustable by hand, grade recalculates</em></span><span class="v g">Added</span></div>
+  <div class="drow"><span class="k">Margin tracing <em>rebuilt after it read correctly about 85% of the time</em></span><span class="v g">Improved</span></div>
+  <div class="drow"><span class="k">Calibration <em>class scans matched to faculty-marked Practical 6 rubrics, names removed</em></span><span class="v">Estimate within &plusmn;5</span></div>
+  <div class="drow"><span class="k">Example preparations <em>built in for the faculty calibration session requested by the chair; 3D printed</em></span><span class="v">In v1.48</span></div>
+  <div class="drow"><span class="k">QA Undercut Finder <em>bridge path of insertion check; folds into Grade FX for RSFX 5412 and for QA</em></span><span class="v">Integrating</span></div>
+  <div class="dnote">Students see practice feedback and an estimated grade; <b>the faculty grade stands</b>. Planmeca Compare provides geometric overlays but does not grade to program rubrics; Grade FX closes that gap. In-house intellectual property, hosted on a personal GitHub account (Ask 2).</div>
   <a href="https://pachecodcg.github.io/gradefx" target="_blank" rel="noopener" class="pill live lnk">Open Grade FX <span style="font-size:11px">&#8599;</span></a>
 </div>
 
 <div data-id="m-gradefxp" data-eyebrow="Assessment Technology" data-title="Grade FX+">
   <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill dev">In Development</span></div>
-  <div class="dh">Training requirement</div>
-  <div class="drow"><span class="k">Scans needed <em>two preps per student, prior year</em></span><span class="v">200</span></div>
-  <div class="drow"><span class="k">Gradesheets <em>corresponding Excel records</em></span><span class="v">Required</span></div>
-  <div class="dh mt">Data collection vehicle</div>
-  <div class="dnote"><b>RSFX 5311 session.</b> Students scan prior-year preps, grade them on paper against the rubric, then evaluate in Planmeca Compare. Generates the training dataset while teaching scanning, rubric literacy, software fluency, and self-assessment. Coordinated with Dr. Tarrazzi.</div>
+  <div class="dh">Training data, now arriving</div>
+  <div class="drow"><span class="k">November 12 session <em>prior-year preparations in numbered envelopes, plus each student's own</em></span><span class="v g">Scans received</span></div>
+  <div class="drow"><span class="k">Paired records <em>student rubric sheets and faculty-marked rubrics, de-identified</em></span><span class="v g">Collected</span></div>
+  <div class="drow"><span class="k">Batch regrade on v1.48 <em>including the students' own preparations</em></span><span class="v">Next</span></div>
+  <div class="dh mt">Direction</div>
+  <div class="dnote" style="margin-top:0">Grade FX+ is the tier that learns to grade as the faculty do. <b>The model will be the Office's own</b>, with no student data sent to a commercial AI service, to protect FERPA information. Coordinated with Dr. Tarrazzi.</div>
 </div>
 
 <div data-id="m-hours" data-eyebrow="Curriculum &amp; Competency" data-title="67.8 Digital Contact Hours">
@@ -796,7 +919,7 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 </div>
 
 <div data-id="m-stud" data-eyebrow="Research, Scholarship &amp; Intellectual Property" data-title="Student Scholarship">
-  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill nw">New</span></div>
+  <div class="dsep"></div>
   <div class="dh">Published</div>
   <div class="drow"><span class="k">RSDM 5511 BMCS reviews <em>BioMaterials Clinical Seminars, student-authored with faculty facilitators</em></span><span class="v g">3 in Inside Dentistry</span></div>
   <div class="dh mt">ADEA 2027 Annual Session, Chicago</div>
@@ -852,14 +975,15 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 </div>
 
 <div data-id="m-iadr" data-eyebrow="Engagement &amp; Outreach" data-title="IADR/AADOCR 2027 Exhibit Booth">
-  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill nw">New</span></div>
-  <div class="dh">Confirmed</div>
-  <div class="dnote" style="margin-top:0">IADR confirmed that, upon renewal of DCG's <b>President's Circle Institutional Section membership</b>, the college receives a <b>complimentary 10 x 10 booth</b> at the 2027 AADOCR/CADR Annual Meeting in Minneapolis. Renewal steps have been requested; Ms. Mary Hood is coordinating.</div>
-  <div class="drow" style="margin-top:10px"><span class="k">Exhibit dates</span><span class="v">March 18 to 20, 2027</span></div>
+  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill dev">Question</span></div>
+  <div class="dh">For the Office of Research and the Dean</div>
+  <div class="drow"><span class="k">1 &middot; Membership renewal <em>the complimentary 10 x 10 booth depends on renewing DCG's President's Circle Institutional Section membership</em></span><span class="v">Who renews, and when?</span></div>
+  <div class="drow"><span class="k">2 &middot; Booth staffing <em>membership for one faculty member to staff the booth</em></span><span class="v">Can the college cover it?</span></div>
+  <div class="drow"><span class="k">3 &middot; Student travel <em>three students presenting and staffing the booth; requested from the Dean's office, Research, and Student Affairs</em></span><span class="v">Is it supported?</span></div>
+  <div class="dh mt">What is confirmed</div>
+  <div class="drow"><span class="k">Meeting <em>AADOCR/CADR Annual Meeting, Minneapolis</em></span><span class="v">March 17 to 20, 2027</span></div>
   <div class="drow"><span class="k">Abstracts planned <em>one faculty, three students</em></span><span class="v">4</span></div>
-  <div class="drow"><span class="k">Booth staffing</span><span class="v">The three student presenters</span></div>
-  <div class="drow"><span class="k">Reception room request deadline</span><span class="v">November 2</span></div>
-  <div class="dnote">Drs. Frazier and Baban confirmed the college will cover booth costs if needed. Student travel support has been requested from the Dean's office, Research, and Student Affairs.</div>
+  <div class="dnote">IADR confirmed the complimentary booth upon renewal. Drs. Frazier and Baban confirmed the college will cover booth costs if needed. Ms. Mary Hood is coordinating.</div>
 </div>
 
 <div data-id="m-advoc" data-navy="1" data-eyebrow="Engagement &amp; Outreach" data-title="Dental Access Advocacy">
@@ -875,7 +999,7 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 </div>
 
 <div data-id="m-hinman" data-eyebrow="Engagement &amp; Outreach" data-title="Hinman Dental Meeting 2028">
-  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill nw">New</span></div>
+  <div class="dsep"></div>
   <div class="dh">Scientific program</div>
   <div class="dnote" style="margin-top:0">Co-organizing the digital dentistry content of the <b>2028 Hinman Dental Meeting</b> scientific program. Built the digital dentistry sponsor and exhibitor list, tiered by priority, with the Scanapalooza vendors as the base and personal contacts at Solventum, Ivoclar, Ultradent, GC, Brasseler, and Komet offered for introductions.</div>
   <div class="drow" style="margin-top:10px"><span class="k">Hinman Dental Society membership <em>nominated by Dr. Ken McMillan</em></span><span class="v">Council vote early Jan, induction Jan 21</span></div>
@@ -910,16 +1034,22 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 
 <div data-id="m-collab" data-eyebrow="Engagement &amp; Outreach" data-title="Office collaborations">
   <div class="dsep"></div>
+  <div class="dh">New or moved in November</div>
+  <div class="drow"><span class="k">RS Schedule <em>Restorative Sciences; version 1.0 demoed Nov 4 to Dr. Assaf, Dr. Haeberle, and the admin; shared mailbox and SharePoint site requested from IT; next: session attendance and an effort report for the chair</em></span><span class="v g">Approved to build</span></div>
+  <div class="drow"><span class="k">MERIT Subcommittee <em>Materials Evidence Review for Instruction and Treatment, under the Instrumentation Committee, with Drs. Assaf, Comisi, and Rueggeberg; charter and submission form live; first initiative: resin composite warmers for the clinic</em></span><span class="v g">Launched</span></div>
+  <div class="drow"><span class="k">Intraoral scanning plan <em>with DCG IT; station specifications, pre-approval of additional scanner software, and a procedure to bring scans into axiUm</em></span><span class="v">In progress</span></div>
+  <div class="drow"><span class="k">Faculty calibration session <em>Restorative Sciences, with Drs. Assaf and Tarrazzi; example preparations chosen in Grade FX and 3D printed</em></span><span class="v">In progress</span></div>
+  <div class="drow"><span class="k">Exam integrity <em>with Dr. Griffin; see Concern 3</em></span><span class="v">Raised</span></div>
+  <div class="drow"><span class="k">Pediatric Dentistry <em>printing a case for a clinical case report</em></span><span class="v">In progress</span></div>
+  <div class="dh mt">Continuing</div>
   <div class="drow"><span class="k">CODA Countdown <em>Office of Academic Affairs; content maintained by Accreditation through a shared sheet</em></span><span class="v g">Live</span></div>
   <div class="drow"><span class="k">APC Request Form <em>Office of Research; approved by Dr. Baban, final version awaiting office approval</em></span><span class="v">Pending final</span></div>
-  <div class="drow"><span class="k">Power Automate premium license <em>secured through AU IT; runs SeDR now, next course group evaluations, APC, Gateway rubrics</em></span><span class="v g">Secured</span></div>
-  <div class="drow"><span class="k">Restorative Sciences scheduling platform <em>proposed to Dr. Assaf: drag-and-drop assignment, Outlook sync, effort reporting; trial in two weeks</em></span><span class="v">Proposed</span></div>
-  <div class="drow"><span class="k">Materials and Instrumentation Committee extension <em>with Dr. Furness, scientific basis of clinic materials; resin composite warmers with Dr. Rueggeberg</em></span><span class="v">Proposed</span></div>
+  <div class="drow"><span class="k">Power Automate premium license <em>through AU IT; runs SeDR, MERIT intake, and the Grade FX scan flow</em></span><span class="v g">Secured</span></div>
   <div class="drow"><span class="k">AI standardized patient simulator <em>Periodontics; deployment manual delivered</em></span><span class="v g">Delivered</span></div>
   <div class="drow"><span class="k">3D Discrimination Learning Cube <em>with Dr. Amanda Jackson for Dr. Kevin Frazier</em></span><span class="v">In progress</span></div>
   <div class="drow"><span class="k">AAL Clinical Teaching Tips app <em>leadership training brochure as a phone app</em></span><span class="v">In progress</span></div>
   <div class="drow"><span class="k">Diagnostic AI <em>Pearl AI 20 licenses at $6,000; Overjet in communication; follow-up pending</em></span><span class="v">Exploratory</span></div>
-  <a href="https://pachecodcg.github.io/coda" target="_blank" rel="noopener" class="pill live lnk">Open the CODA countdown <span style="font-size:11px">&#8599;</span></a>
+  <a href="https://pachecodcg.github.io/merit" target="_blank" rel="noopener" class="pill live lnk">Open the MERIT form <span style="font-size:11px">&#8599;</span></a> <a href="https://pachecodcg.github.io/coda" target="_blank" rel="noopener" class="pill dev lnk">Open the CODA countdown <span style="font-size:11px">&#8599;</span></a>
 </div>
 
 <div data-id="m-ai" data-eyebrow="Engagement &amp; Outreach" data-title="Diagnostic AI">
@@ -940,34 +1070,59 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 </div>
 
 
-<div data-id="m-undercut" data-eyebrow="Assessment Technology &middot; Grade FX module" data-title="QA Undercut Finder">
-  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill nw">New</span> <span class="pill live">Functional</span></div>
-  <div class="dh">What it does</div>
-  <div class="dnote" style="margin-top:0">A browser tool that checks whether <b>bridge abutment preparations draw together</b> along a chosen path of insertion. Load the arch STL, tag the abutments by tooth number, then drag the path arrow or tilt it along and across the bridge (up to 30&deg;). Surfaces that would block seating show in <b>red</b>; walls within 2&deg; of parallel are flagged separately. A <b>Best path</b> search finds the direction with the least undercut and reports whether the bridge is clear or blocked.</div>
-  <div class="dh mt">Readout</div>
-  <div class="drow"><span class="k">Angle from vertical <em>along and across the bridge</em></span><span class="v">degrees</span></div>
-  <div class="drow"><span class="k">Undercut area <em>of the analyzed abutment surface</em></span><span class="v">mm&sup2;</span></div>
-  <div class="drow"><span class="k">Draw status</span><span class="v">Clear or Blocked</span></div>
-  <div class="drow"><span class="k">Scope</span><span class="v">Selected abutments or whole arch</span></div>
-  <div class="dnote"><b>Why it matters:</b> students and residents can test a bridge preparation for a common path of insertion before the case leaves the sim lab or the Esthetic Lab, with the same STL used for grading. Built in house on Three.js, single HTML file, no install; light and dark modes in the AU palette. Demo for the November 4 Deans' meeting.</div>
+<div data-id="m-bigmouth" data-eyebrow="Research, Scholarship &amp; IP" data-title="BigMouth Dental Data Repository Consortium">
+  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill dev">In Progress</span></div>
+  <div class="dh">What it is</div>
+  <div class="dnote" style="margin-top:0">DCG is being onboarded as a new site in <b>BigMouth</b>, the multi-institution dental EHR data repository hosted by UTHealth Houston School of Dentistry. Led by Dr. Schoenbaum (Director of Clinical Research); this office is running the procurement. Supplier request SNPR270165.</div>
+  <div class="dh mt">Terms</div>
+  <div class="drow"><span class="k">Signing fee <em>waived by UTHealth</em></span><span class="v">$10,000 &rarr; $0</span></div>
+  <div class="drow"><span class="k">Annual participation fee</span><span class="v">$2,500</span></div>
+  <div class="dh mt">Procurement trail</div>
+  <div class="drow"><span class="k">Oct 13 &middot; Requisition packet started <em>Checklist for All Services, Vendor Request Form, W-9, agreement</em></span><span class="v">Mary Hood</span></div>
+  <div class="drow"><span class="k">Oct 21 &middot; Procurement returned the vendor form <em>vendor must complete contact, remit, checkboxes</em></span><span class="v">Shawn Parham</span></div>
+  <div class="drow"><span class="k">Oct 27 &middot; Vendor Request Form completed by UTHealth</span><span class="v">Sandra Miller</span></div>
+  <div class="drow"><span class="k">Oct 29 &middot; DUA routed to Office of Innovation Commercialization <em>under review</em></span><span class="v">Josh West</span></div>
+  <div class="drow"><span class="k">Oct 29 &middot; Quotation requested from UTHealth <em>needed to attach to the requisition</em></span><span class="v">Mary Hood</span></div>
+  <div class="drow"><span class="k">Follow-up sent to UTHealth <em>the quotation unlocks the final signatures and the IRB submission</em></span><span class="v">Dr. Schoenbaum</span></div>
+  <div class="drow"><span class="k"><b>Where it stands</b></span><span class="v">Waiting on the quotation</span></div>
+  <div class="dnote">Next: once the quotation arrives, the requisition goes into PeopleSoft, followed by final signatures and IRB; per DCG Business Operations it may proceed before DUA approval. Procurement signs the agreement when the requisition becomes a purchase order. UTHealth contacts: Suhasini Bangar, Krishna Kumar Kookal, Dr. Bunmi Tokede.</div>
+</div>
+<div data-id="m-sedr" data-eyebrow="Research, Scholarship &amp; IP" data-title="SeDR 2027, submission and committee review">
+  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill nw">New</span> <span class="pill live">Live</span></div>
+  <div class="dh">What is new: the committee review tool</div>
+  <div class="dnote" style="margin-top:0">The AADOCR Georgia Section review committee (Drs. El Sayed, Morandini, Pacheco, and Ramos) now reviews every abstract on one page: <b>accept, reject, or request changes</b>, with comments to the author. A guided flow opens the next abstract after each decision, only one reviewer can hold an abstract at a time, and every decision records who made it and when. Accepted abstracts are organized into competition groups on the same page, and notices go to authors automatically.</div>
+  <div class="dh mt">The whole system, on Microsoft 365</div>
+  <div class="drow"><span class="k">1 &middot; Submission form <em>team and roles, category, 300-word structured abstract; autosave, retry, and a download fallback</em></span><span class="v g">Live</span></div>
+  <div class="drow"><span class="k">2 &middot; Row added to the SharePoint workbook, confirmation to the submitter</span><span class="v">Automatic</span></div>
+  <div class="drow"><span class="k">3 &middot; Mentor approval and publication consents <em>faculty submitters skip this step</em></span><span class="v">Automatic</span></div>
+  <div class="drow"><span class="k">4 &middot; Committee review <em>list, save, and lock flows</em></span><span class="v g">Live</span></div>
+  <div class="drow"><span class="k">5 &middot; Decision notices to authors</span><span class="v">DCGSEDR@augusta.edu</span></div>
+  <div class="dh mt">Dates</div>
+  <div class="drow"><span class="k">Abstract review</span><span class="v">Nov 30 to Feb 10</span></div>
+  <div class="drow"><span class="k">Acceptance notices</span><span class="v">Feb 12</span></div>
+  <div class="drow"><span class="k">Evaluator orientation</span><span class="v">Mar 24</span></div>
+  <div class="drow"><span class="k">Evaluations</span><span class="v">Mar 31 to Apr 12</span></div>
+  <div class="drow"><span class="k">Southeastern Dental Research Symposium</span><span class="v g">Apr 14, 2027</span></div>
+  <div class="dnote">Built in house on Power Automate premium. No accounts, no vendor, no per-submission cost. Both pages now live under the symposium's own account.</div>
+  <a href="https://dcgsedr.github.io/abstracts" target="_blank" rel="noopener" class="pill live lnk">Open the submission form <span style="font-size:11px">&#8599;</span></a> <a href="https://dcgsedr.github.io/aadocrga" target="_blank" rel="noopener" class="pill dev lnk">Open the committee review page <span style="font-size:11px">&#8599;</span></a>
 </div>
 
-<div data-id="m-sedr" data-eyebrow="Research, Scholarship &amp; IP" data-title="SeDR 2027 abstract submission platform">
-  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill nw">New</span> <span class="pill live">Live</span></div>
-  <div class="dh">What it does</div>
-  <div class="dnote" style="margin-top:0">A single-page submission form for the <b>Southeastern Dental Research Symposium</b> (AADOCR Georgia Section, April 14, 2027), built in house and fully automated on Microsoft 365. Authors enter their team and roles, research category, a 300-word structured abstract, and competition and publication choices, then receive a confirmation ID.</div>
-  <div class="dh mt">Automation, Power Automate premium</div>
-  <div class="drow"><span class="k">1 &middot; Submission posts to a flow</span><span class="v">Instant</span></div>
-  <div class="drow"><span class="k">2 &middot; Row added to SeDR_Submissions.xlsx <em>SharePoint, shared with the organizing team</em></span><span class="v">Automatic</span></div>
-  <div class="drow"><span class="k">3 &middot; Confirmation emailed to the submitter</span><span class="v">dcgsedr@augusta.edu</span></div>
-  <div class="drow"><span class="k">4 &middot; Mentor receives approval request <em>approve or decline, plus publication consents</em></span><span class="v">dcgsedr@augusta.edu</span></div>
-  <div class="drow"><span class="k">5 &middot; Decision written back to the row, both parties notified</span><span class="v">Second flow</span></div>
-  <div class="dnote">Faculty submitters skip the mentor step. Competition eligibility follows the category rules (literature reviews and projects in development are not eligible). No accounts, no vendor, no per-submission cost; replaces the Google Apps Script prototype from the summer.</div>
-  <a href="https://pachecodcg.github.io/sedr2027" target="_blank" rel="noopener" class="pill live lnk">Open the submission form <span style="font-size:11px">&#8599;</span></a>
+<div data-id="m-series" data-eyebrow="Curriculum &amp; Competency" data-title="The Digital Impression Series">
+  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill nw">New</span></div>
+  <div class="dh">What it is</div>
+  <div class="dnote" style="margin-top:0">Intraoral scanning is now taught as <b>one numbered series of six parts across five courses</b>, in place of separate lectures that each started from zero. Every part builds on the one before it, from the first principles in the Simulation Lab to a veneer case, and students always know where they are in the sequence.</div>
+  <div class="dh mt">The six parts</div>
+  <div class="drow"><span class="k">I &middot; From Principles to Scan</span><span class="v">RSOC 5111</span></div>
+  <div class="drow"><span class="k">II &middot; From Scan to Design <em>Spring 2027: May 20</em></span><span class="v">RSOP 5212</span></div>
+  <div class="drow"><span class="k">III &middot; From Technology to Technique <em>Spring 2027: May 27</em></span><span class="v">RSOP 5212</span></div>
+  <div class="drow"><span class="k">IV &middot; From Simulation to Patient <em>students scan each other; counts as a clinical activity</em></span><span class="v">RSOC 5311</span></div>
+  <div class="drow"><span class="k">V &middot; From Optics to Accuracy <em>with the Grade FX self-check session</em></span><span class="v">RSFX 5311</span></div>
+  <div class="drow"><span class="k">VI &middot; From Smile to Veneer</span><span class="v">RSED 5511</span></div>
+  <div class="dnote">The Spring 2027 schedule already carries the part titles (with Dr. Jeter, RSOP 5212). <b>The same model is next applied to shade:</b> a four-part series, From Light to Tooth and From Tooth to Resin Composite (RSOP 5212, January 28 and February 4), From Stump to Ceramic (RSFX 5412), and From Eye to Number (RSED 5511).</div>
 </div>
 
 <div data-id="m-gateway" data-eyebrow="Curriculum &amp; Competency" data-title="DCG Gateway Exam">
-  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill nw">New</span></div>
+  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill plan">Scheduled</span></div>
   <div class="dnote" style="margin-top:0">The Office of Digital Technologies took over <b>coordination and direction of the Gateway Exam</b>, the capstone examination for clinic entry, after the faculty member running it left the college.</div>
   <div class="drow" style="margin-top:10px"><span class="k">Next exam</span><span class="v">April 28, 2027</span></div>
   <div class="drow"><span class="k">Rooms</span><span class="v">GB building, scheduling in progress</span></div>
@@ -976,7 +1131,7 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
 </div>
 
 <div data-id="m-pace" data-eyebrow="Engagement &amp; Outreach" data-title="Paceline PaceDay 2026, October 4">
-  <div class="dsep"></div><div style="margin-bottom:10px"><span class="pill nw">New</span></div>
+  <div class="dsep"></div>
   <div class="drow"><span class="k">Team</span><span class="v">DCG Smiles per Hour, first DCG team</span></div>
   <div class="drow"><span class="k">Members</span><span class="v g">25</span></div>
   <div class="drow"><span class="k">Raised <em>goal $1,000; open until December 6</em></span><span class="v g">$5,227</span></div>
@@ -984,26 +1139,36 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
   <div class="dnote">Run in memory of Dr. Nancy Young. Captained by this office at the Dean's request; Ms. Mary Hood handled team logistics.</div>
 </div>
 
-<div data-id="m-wins" data-eyebrow="Executive Summary" data-title="Four wins since the August report">
+<div data-id="m-wins" data-eyebrow="Executive Summary" data-title="Three wins since the November report">
   <div class="dsep"></div>
-  <div class="sh-wc"><div class="wn" style="color:var(--green-dk)">1</div><div class="wb"><b>In-house printing restored and Family Day delivered.</b> Emma returned August 25; 19 surgical guides and 10 model sets in September, and about 150 keychains printed on the Form 4B and finished at the bench by Class of 2030 families on September 19.</div></div>
-  <div class="sh-wc"><div class="wn" style="color:var(--green-dk)">2</div><div class="wb"><b>SeDR 2027 submission platform live.</b> Form, Excel log, confirmation, mentor approval, and decision emails all run on Microsoft 365 through Power Automate, with no vendor cost.</div></div>
-  <div class="sh-wc"><div class="wn" style="color:var(--green-dk)">3</div><div class="wb"><b>QA Undercut Finder.</b> A new Grade FX module that checks bridge preparations for a common path of insertion from the same STL used for grading. Demo today.</div></div>
-  <div class="sh-wc"><div class="wn" style="color:var(--green-dk)">4</div><div class="wb"><b>Paceline.</b> DCG's first PaceDay team, 25 members, $5,227 raised for the Georgia Cancer Center against a $1,000 goal, in memory of Dr. Nancy Young.</div></div>
+  <div class="sh-wc"><div class="wn" style="color:var(--green-dk)">1</div><div class="wb"><b>Grade FX used by a whole class.</b> On November 12 every RSFX 5311 student graded, scanned, and checked a preparation in Grade FX, then did the same with their own. The tool went from v1.10 to v1.48 in two weeks, now reads #30 gold and #3 zirconia against the course rubrics, and was recalibrated on the class scans and faculty-marked rubrics.</div></div>
+  <div class="sh-wc"><div class="wn" style="color:var(--green-dk)">2</div><div class="wb"><b>SeDR 2027 runs end to end on Microsoft 365.</b> Submission, mentor approval, committee review, competition groups, and author notices, all from DCGSEDR@augusta.edu, with no vendor cost. Abstract review is open through February 10.</div></div>
+  <div class="sh-wc"><div class="wn" style="color:var(--green-dk)">3</div><div class="wb"><b>RS Schedule 1.0.</b> The Restorative Sciences scheduling platform was demoed on November 4 to Dr. Assaf, Dr. Haeberle, and the admin, and approved to go to a working version: assignment by drag and drop, Outlook invitations, and effort reporting for the chair.</div></div>
 </div>
 
-<div data-id="m-cons" data-eyebrow="Executive Summary" data-title="Four Concerns">
+<div data-id="m-cons" data-eyebrow="Executive Summary" data-title="Three concerns">
   <div class="dsep"></div>
-  <div class="sh-wc"><div class="wn" style="color:var(--navy-lt)">1</div><div class="wb"><b>Center staffing against a date.</b> The CAD/CAM designer line has been vacant 15 months and the milling technician role is unfilled. The January 1 opening depends on the designer being posted by November 14. Milled and pressed output since August came entirely from the Esthetic Lab (23 units Aug 4 to Sep 30, 25 in October).</div></div>
-  <div class="sh-wc"><div class="wn" style="color:var(--navy-lt)">2</div><div class="wb"><b>In-house tools still depend on personal accounts.</b> The AU hosting request for the adaptive learning platform, an AU-owned copyright, has gone unanswered since Oct 29; the replacement server was paid out of pocket and DCG declined reimbursement. Grade FX, CODA Countdown, SeDR, and the dashboards remain on a personal GitHub account.</div></div>
-  <div class="sh-wc"><div class="wn" style="color:var(--navy-lt)">3</div><div class="wb"><b>Faculty survey response still low.</b> Dr. Clary's intramural digital technologies survey has been open since May with multiple reminders.</div></div>
-  <div class="sh-wc"><div class="wn" style="color:var(--navy-lt)">4</div><div class="wb"><b>GDA survey response low.</b> The extramural survey reached Georgia dentists only through the printed edition of the GDA magazine. GDA charges about <b>$2,000</b> to use its member listserv, which would put the survey in front of roughly 3,500 members; funding that fee is the practical fix.</div></div>
+  <div class="sh-wc"><div class="wn" style="color:var(--navy-lt)">1</div><div class="wb"><b>Unresolved institutional support,</b> carried from earlier reports. The AU hosting request for the adaptive learning platform, an AU-owned copyright, is unanswered since October 29 and its server is still paid out of pocket. The Dedicated IT Line has had no update since the end of June. Dr. Clary's faculty survey remains low after six months, and the GDA survey reached members only through the printed magazine; the $2,000 listserv fee is the practical fix.</div></div>
+<div class="sh-wc"><div class="wn" style="color:var(--navy-lt)">2</div><div class="wb"><b>The Center, between agreement and operation.</b> The proposal is delivered and the opening holds for the beginning of 2027, but the college-wide announcement waits on HR and the reporting lines, the CAD/CAM designer line has been vacant 16 months and is not yet posted, and the Office that will run the Center has no budget or cost center (Ask 2).</div></div>
+<div class="sh-wc"><div class="wn" style="color:var(--navy-lt)">3</div><div class="wb"><b>Exam integrity.</b> More COPE violations are surfacing during examinations. At the same time, the D2L lockdown browser is easy to circumvent: it controls only an honest computer and cannot see the room, so a phone, a second device, or a modified machine gets around it. We proctor in class and rely on the lockdown browser alone, so the real safeguard is the proctor, not the software. Discussed with Dr. Griffin, including the VRC. The path: the deans first; then, on their direction, a faculty briefing or a workgroup, toward controlled-environment testing and assessment that resists AI.</div></div>
 </div>
-
-<div data-id="m-ask1" data-navy="1" data-eyebrow="Ask 1 &middot; Center for Digital Dentistry Education, Research, and Innovation" data-title="Open the Center on January 1, 2027">
+<div data-id="m-ask1" data-navy="1" data-eyebrow="Ask 1 &middot; Center for Digital Dentistry Education, Research, and Innovation" data-title="Open the Center at the beginning of 2027">
   <div class="dsep"></div>
-  <div class="dnote" style="margin-top:0;margin-bottom:12px">Prepared with Dr. Hilton Riquieri, Center Manager; reviewed by Dr. Assaf (Restorative Sciences) and Dr. Thompson (Graduate Prosthodontics). Six decisions by December 1 open the Center with the equipment we already own and three positions already budgeted. From day one the Center serves the whole college: students, residents, and faculty design, mill, finish, and print their own cases with Center staff beside them. Graduate Prosthodontics leads; every new technology is tried there first. In-house fabrication stays within the <b>20% year-1 limit</b> the Dean set and is reviewed every six months.</div>
-  <div class="dh">How we got here</div>
+  <div class="dnote" style="margin-top:0;margin-bottom:12px">Prepared with Dr. Hilton Riquieri, Center Manager; reviewed by Dr. Assaf (Restorative Sciences) and Dr. Thompson (Graduate Prosthodontics). The Center opens with the equipment we already own and three positions already budgeted. From day one it serves the whole college: students, residents, and faculty design, mill, finish, and print their own cases with Center staff beside them. Graduate Prosthodontics leads and has priority; every new technology is tried there first. In-house fabrication stays within the <b>20% year-1 limit</b> the Dean set and is reviewed every six months.</div>
+  <div class="dh">Since the November report</div>
+  <div class="drow"><span class="k">Reviews folded in <em>Drs. Thompson, Riquieri, and Assaf; final proposal delivered</em></span><span class="v g">Done</span></div>
+  <div class="drow"><span class="k">Operations <em>conversations started with Robert, Stephen, and Shawn to put the Center under the Office of Digital Technologies in practice</em></span><span class="v">Under way</span></div>
+  <div class="drow"><span class="k">College-wide announcement <em>follows the conversation with HR on the reporting lines</em></span><span class="v">Soon</span></div>
+  <div class="drow"><span class="k">CAD/CAM Designer <em>range revised to $80,000 to $95,000; portfolio and proven complex-case skill required</em></span><span class="v">Not yet posted</span></div>
+  <div class="drow"><span class="k">Opening <em>beginning of 2027, as planned</em></span><span class="v g">On plan</span></div>
+  <div class="dh mt">What the reviews added</div>
+  <div class="drow"><span class="k">Educational productivity counts as productivity <em>learners trained and workflows mastered are reported beside units, remakes, and turnaround</em></span><span class="v">Agreed by all</span></div>
+  <div class="drow"><span class="k">Dr. Riquieri <em>protected effort for teaching, clinical supervision, and case planning; off the production bench as the designer arrives</em></span><span class="v">Agreed by all</span></div>
+  <div class="drow"><span class="k">Dental program <em>from January, up to 5 single-unit crowns per week as an educational experience with student participation, not production</em></span><span class="v">Added</span></div>
+  <div class="drow"><span class="k">Access <em>tiered by equipment, granted after documented training and competency</em></span><span class="v">Added</span></div>
+  <div class="drow"><span class="k">Gold and PFM <em>planned and designed in house; only the metal framework is outsourced</em></span><span class="v">Added</span></div>
+  <div class="drow"><span class="k">Second ceramist <em>tied to the six-month checkpoints</em></span><span class="v">Added</span></div>
+  <div class="dh mt">How we got here</div>
   <div class="drow"><span class="k">August <em>Dean agreed DCG must offer educational and research access to digital manufacturing; printers not surplused; name changed to Center for Digital Dentistry Education, Research, and Innovation</em></span><span class="v">Dean</span></div>
   <div class="drow"><span class="k">Early October <em>meetings with Dr. Thompson (Graduate Prosthodontics), Dr. Assaf (Restorative Sciences), and Dr. Riquieri (Esthetic Lab) on the Center's future</em></span><span class="v">Three meetings</span></div>
   <div class="drow"><span class="k">October 9 <em>meeting with the Dean: Center under the Office of Digital Technologies, Graduate Prosthodontics as pilot, two-track three-year timeline, 20% in-house limit in year 1, aim to open January 1</em></span><span class="v">Dean</span></div>
@@ -1020,20 +1185,21 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
   <div class="drow"><span class="k">12-month target <em>the 2025 level restored, counted from the designer's first day</em></span><span class="v g">3 crowns per day, about 600 per year</span></div>
   <div class="drow"><span class="k">36-month target <em>per the June financial model</em></span><span class="v g">5 crowns per day, about 1,000 per year</span></div>
   <div class="dh mt">Timeline</div>
-  <div class="drow"><span class="k">Nov to Dec 2026 &middot; Prepare <em>announcement effective Dec 1, designer posted, cost center, supplies, intake and access plan</em></span><span class="v">Checkpoint: six decisions</span></div>
+  <div class="drow"><span class="k">Nov to Dec 2026 &middot; Prepare <em>announcement effective Dec 1, designer posted, cost center, supplies, intake and access plan</em></span><span class="v">Checkpoint: seven decisions</span></div>
   <div class="drow"><span class="k">Jan to Jun 2027 &middot; Open <em>zirconia and lithium disilicate fixed cases, pressed disilicate, PMMA provisionals, printing by sign-up, Grad Pros pilots each workflow</em></span><span class="v">Month 6: 2 per day, continue or stop</span></div>
   <div class="drow"><span class="k">Jul to Dec 2027 &middot; Prove <em>designer on board, student rotations in blocks of 15, same-day crown pilot once the fast-firing furnace is in</em></span><span class="v">Month 12: 3 per day</span></div>
   <div class="drow"><span class="k">2028 to 2029 &middot; Grow <em>curricular crowns for RSFX 5311 and 5412 made in house; faculty practice cases considered in year 3</em></span><span class="v">Month 36: 5 per day</span></div>
-  <div class="dh mt">The six decisions, by owner</div>
-  <div class="drow"><span class="k">1 &middot; College-wide announcement <em>the Center is an academic unit of the Office of Digital Technologies, Dr. Riquieri is Center Manager, effective Dec 1</em></span><span class="v">Dean &middot; Nov 14</span></div>
-  <div class="drow"><span class="k">2 &middot; Post the CAD/CAM Designer position at $80,000 to $90,000 <em>budgeted line, vacant since Aug 2025; the Center stays net positive</em></span><span class="v">Dean, HR &middot; Nov 14</span></div>
-  <div class="drow"><span class="k">3 &middot; Open a cost center for the Office of Digital Technologies with the Center's budget inside it</span><span class="v">Finance &middot; Dec 1</span></div>
-  <div class="drow"><span class="k">4 &middot; Confirm the three technician positions report to the Center</span><span class="v">Dean, HR &middot; Dec 1</span></div>
-  <div class="drow"><span class="k">5 &middot; Adopt the intake and access model <em>Center Manager accepts cases; residents and faculty full access, students by sign-up; academic decisions belong to faculty</em></span><span class="v">Dean &middot; Dec 1</span></div>
-  <div class="drow"><span class="k">6 &middot; Authorize the year 1 supply order and the denture resins requested in May</span><span class="v">Dean, Central Supply &middot; Dec 1</span></div>
+  <div class="dh mt">The seven decisions, by owner</div>
+  <div class="drow"><span class="k">1 &middot; College-wide announcement <em>the Center is an academic unit of the Office of Digital Technologies, Dr. Riquieri is Center Manager, effective date set with HR</em></span><span class="v">Dean &middot; after HR</span></div>
+  <div class="drow"><span class="k">2 &middot; Post the CAD/CAM Designer position at $80,000 to $95,000 <em>budgeted line, vacant since Aug 2025; the Center stays net positive</em></span><span class="v">Dean, HR &middot; next</span></div>
+  <div class="drow"><span class="k">3 &middot; Open a cost center for the Office of Digital Technologies with the Center's budget inside it</span><span class="v">Finance &middot; open (Ask 2)</span></div>
+  <div class="drow"><span class="k">4 &middot; Confirm the three technician positions report to the Center</span><span class="v">Dean, HR &middot; in discussion</span></div>
+  <div class="drow"><span class="k">5 &middot; Adopt the intake and access model <em>Center Manager accepts cases; residents and faculty full access, students by sign-up; academic decisions belong to faculty</em></span><span class="v">Dean &middot; open</span></div>
+  <div class="drow"><span class="k">6 &middot; Authorize the year 1 supply order and the denture resins requested in May</span><span class="v">Dean, Central Supply &middot; open</span></div>
+  <div class="drow"><span class="k">7 &middot; Graduate Prosthodontics as the pilot program <em>priority, and first use of every new workflow and large purchase</em></span><span class="v">Dean &middot; open</span></div>
   <div class="dh mt">What it takes</div>
   <div class="ask-grid">
-    <div class="mini urgent"><div class="mini-n">CAD/CAM Designer</div><div class="mini-r">$80 to $90K plus fringe. Exocad, Millbox, sintering, printing, case tracking, QC</div></div>
+    <div class="mini urgent"><div class="mini-n">CAD/CAM Designer</div><div class="mini-r">$80 to $95K plus fringe. Exocad, Millbox, sintering, printing, case tracking, QC</div></div>
     <div class="mini new"><div class="mini-n">Emma Bailey</div><div class="mini-r">3D printing technician, no new cost; reporting moves to the Center</div></div>
     <div class="mini"><div class="mini-n">Laboratory technician</div><div class="mini-r">Current staff; converts to master ceramist at 3 crowns per day</div></div>
     <div class="mini"><div class="mini-n">Year 1 supplies</div><div class="mini-r">Within existing funds. Year 2: fast-firing furnace, $11.5 to $14.5K</div></div>
@@ -1041,15 +1207,18 @@ body.review .scard.hl,body.review .fund.hl{border-radius:var(--r)}
   <p class="askrow-note">Not in year 1: FP3 and all-on-4, acrylic flippers and dentures. Every six months the Center Manager, the chair of Restorative Sciences, the Graduate Prosthodontics director, and I report output, remakes, turnaround, external cost avoided, and learners trained. <b>If it does not work, we stop. If it works, it grows.</b></p>
 </div>
 
-<div data-id="m-ask2" data-navy="1" data-eyebrow="Ask 2" data-title="Institutional hosting and IT support for in-house digital tools">
+<div data-id="m-ask2" data-navy="1" data-eyebrow="Ask 2" data-title="An operating budget and cost center for the Office of Digital Technologies">
   <div class="dsep"></div>
-  <div class="dnote" style="color:var(--silver-lt);margin-top:0;margin-bottom:14px">The office has built tools the college now relies on. All of them run on personal accounts.</div>
-  <div class="drow"><span class="k">Adaptive Learning Platform <em>AU-owned copyright; personal VPS paid out of pocket, DCG declined reimbursement; AU IT ServiceNow request filed Oct 29, follow-up to ticket INC2443773</em></span><span class="v">Awaiting IT</span></div>
-  <div class="drow"><span class="k">Grade FX</span><span class="v">Personal GitHub</span></div>
-  <div class="drow"><span class="k">CODA Countdown</span><span class="v">Personal GitHub</span></div>
-  <div class="drow"><span class="k">SeDR 2027 form, Family Day viewer, dental deserts dashboard</span><span class="v">Personal GitHub</span></div>
+  <div class="dnote" style="color:var(--silver-lt);margin-top:0;margin-bottom:14px">The Office is about to run the Center, already supports the college's digital equipment, and has built tools the college relies on. It has never had a budget, and no visibility into what is available. Discussed with Stephen in November.</div>
+  <div class="dh">Where things stand</div>
+  <div class="drow"><span class="k">Operating budget for the Office</span><span class="v">None</span></div>
+  <div class="drow"><span class="k">Cost center <em>decision 3 of the Center proposal: the Center's supply and equipment funds inside it, with monthly statements</em></span><span class="v">Not opened</span></div>
+  <div class="drow"><span class="k">The only money the Office directs <em>Fund 212027, expendable, unchanged</em></span><span class="v">$39,415.73</span></div>
+  <div class="dh mt">What that looks like in practice</div>
+  <div class="drow"><span class="k">Adaptive Learning Platform <em>AU-owned copyright; server paid out of pocket, reimbursement declined; AU hosting request unanswered since Oct 29</em></span><span class="v">Personal VPS</span></div>
+  <div class="drow"><span class="k">Grade FX, RS Schedule, MERIT form, CODA Countdown, Family Day viewer, dental deserts dashboard</span><span class="v">Personal GitHub</span></div>
   <div class="drow"><span class="k">Shade Lab</span><span class="v">Personal Firebase</span></div>
-  <p class="askrow-note"><b>The ask:</b> an AU-supported hosting path and an IT point of contact for these tools, so that a lapsed subscription or a change in personnel cannot take a teaching tool offline mid-semester.</p>
+  <p class="askrow-note"><b>The ask:</b> a cost center and an operating budget for the Office of Digital Technologies, with the Center's funds inside it and monthly statements; and an AU-supported hosting path for the in-house tools, so that a lapsed subscription or a change in personnel cannot take a teaching tool offline mid-semester.</p>
 </div>
 
 </div><!-- /store -->
@@ -1101,7 +1270,7 @@ el.innerHTML=g;}
 (function(){var els=Array.prototype.slice.call(document.querySelectorAll('[data-new]'));var badge=document.getElementById('revBadge');if(!els.length||!badge){if(badge)badge.style.display='none';return;}
 var body=document.body,remaining=els.length;
 function label(){badge.textContent='Show all \u00B7 '+remaining+' left';}
-function exit(){body.classList.remove('review');els.forEach(function(e){e.classList.remove('hl');});badge.style.display='none';var note=document.querySelector('#revNote .scr');if(note)note.textContent='Items marked NEW or carrying a trend indicator changed since the August report';}
+function exit(){body.classList.remove('review');els.forEach(function(e){e.classList.remove('hl');});badge.style.display='none';var note=document.querySelector('#revNote .scr');if(note)note.textContent='Items marked NEW or carrying a trend indicator changed since the November report';}
 function seen(e){if(!e.classList.contains('hl'))return;e.classList.remove('hl');remaining--;if(remaining<=0)exit();else label();}
 body.classList.add('review');els.forEach(function(e){e.classList.add('hl');e.addEventListener('click',function(){seen(e);});e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' ')seen(e);});});
 badge.addEventListener('click',exit);window.addEventListener('beforeprint',exit);label();})();
@@ -1116,35 +1285,73 @@ document.addEventListener('fullscreenchange',sync);document.addEventListener('we
 document.addEventListener('keydown',function(e){if((e.key==='f'||e.key==='F')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!ovl.classList.contains('on'))toggle();});
 })();
 
-/* Canvas + type scale. The board is a fixed 1900px canvas scaled to fit the window width, so the layout is identical on
-   any screen or OS. Zoom (the - / + control, Cmd/Ctrl + - 0, pinch) scales the TYPE inside the same boxes, filling the
-   white space; it stops automatically at the largest size where every card still fits. */
-(function(){var MIN=1900,PX=44,PY=32,b=document.getElementById('board'),wrap=document.getElementById('fitwrap'),lbl=document.getElementById('zoomLbl'),root=document.documentElement;if(!b||!wrap)return;
-var ts=1,stored=false;try{var z=parseFloat(localStorage.getItem('odt-ts'));if(z>=0.8&&z<=2){ts=z;stored=true;}}catch(e){}
+/* Layout modes.
+   Canvas (window 1280px or wider): the board is a 1920px canvas scaled to fit the window width, identical on any screen
+   or OS; the - / + control scales the type inside the boxes and stops where every card still fits.
+   Stack (narrower: tablets, small laptops, phones): cards take their natural height in two columns, or one column on a
+   phone, and the page scrolls; the - / + control simply sets the type size. */
+(function(){var MIN=1920,PX=0,PY=0,b=document.getElementById('board'),wrap=document.getElementById('fitwrap'),lbl=document.getElementById('zoomLbl'),root=document.documentElement;if(!b||!wrap)return;
+var mqS=window.matchMedia?window.matchMedia('screen and (max-width:1279.98px)'):null,mqP=window.matchMedia?window.matchMedia('screen and (max-width:699.98px)'):null;
+function isPhone(){return window.innerWidth<700;}
+function isStack(){if(pdf())return false;var W=window.innerWidth;return W<1280||scale()<0.66;}
+function get(k,lo,hi){try{var z=parseFloat(localStorage.getItem(k));if(z>=lo&&z<=hi)return z;}catch(e){}return null;}
+function put(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+var ts=get('odt-ts',0.8,1.6),stored=ts!==null;if(!stored)ts=1;
+var tsS=get('odt-ts-stack',0.9,1.8);
+function stackDefault(){return isPhone()?1.3:1.15;}
 function pdf(){return root.classList.contains('pdfmode')||(window.matchMedia&&window.matchMedia('print').matches);}
+/* Scale so the whole board fits: by width on 16:9 and taller windows, by height on shorter ones (the canvas then
+   becomes wider, up to 35%, instead of the type getting smaller). */
+function scale(){var W=window.innerWidth,H=window.innerHeight,sc=Math.min(W/MIN,H/1080);sc=Math.max(sc,W/(MIN*1.35));return Math.min(3,sc);}
+function clear(){b.classList.remove('fitted');b.style.cssText='';wrap.style.cssText='';document.body.style.padding='';}
+function apply(v){root.style.setProperty('--ts',v);if(lbl)lbl.textContent=Math.round(v*100)+'%';}
 function fit(){
-  if(pdf()){b.className='';b.style.cssText='';wrap.style.cssText='';root.style.setProperty('--ts',1);if(lbl)lbl.textContent='100%';return;}
-  var w=window.innerWidth-PX,h=window.innerHeight-PY,dw=MIN-PX,sc=Math.min(1,w/dw);
-  if(sc===1){b.classList.remove('fitted');b.style.cssText='';wrap.style.cssText='';}
-  else{b.classList.add('fitted');b.style.width=dw+'px';b.style.height=(h/sc)+'px';b.style.transform='scale('+sc+')';wrap.style.width=w+'px';wrap.style.height=h+'px';}
+  if(pdf()){clear();root.classList.remove('stack','phone','tsflow');root.style.setProperty('--ts',1);if(lbl)lbl.textContent='100%';return;}
+  if(isStack()){clear();root.classList.remove('tsflow');root.classList.add('stack');root.classList.toggle('phone',isPhone());return;}
+  root.classList.remove('stack','phone');
+  var sc=scale(),w=window.innerWidth,h=window.innerHeight,dw=w/sc,flow=root.classList.contains('tsflow');
+  if(Math.abs(sc-1)<0.004){clear();}
+  else{b.classList.add('fitted');b.style.width=dw+'px';b.style.height=flow?'auto':(h/sc)+'px';b.style.transform='scale('+sc+')';wrap.style.width=w+'px';wrap.style.height=flow?'auto':h+'px';}
 }
 function overflows(){var els=document.querySelectorAll('.scard,.fund-in,.col,.eq-rows,.sc-bd,.mfg-rows,.sum-bd,.ask-bd,.irow,.mrow,.kchip,.wc-row');for(var i=0;i<els.length;i++){var e=els[i];if(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)return true;}return false;}
-function apply(v){root.style.setProperty('--ts',v);if(lbl)lbl.textContent=Math.round(v*100)+'%';}
-function setTs(v,strict){v=Math.min(2,Math.max(0.8,Math.round(v*20)/20));var prev=ts;apply(v);
-  if(v>prev&&overflows()){apply(prev);return false;}
-  while(v>0.8&&overflows()){v=Math.round((v-0.05)*20)/20;apply(v);}
-  ts=v;try{localStorage.setItem('odt-ts',ts);}catch(e){}return true;}
-window.odtZoom={set:setTs,get:function(){return ts;},max:function(){var v=ts;while(v<2&&setTs(v+0.05)){v=ts;}return ts;}};
+function layout(){if(pdf()||isStack())return;if(!root.classList.contains('tsflow'))return;
+  var sc=scale();b.style.height='auto';
+  if(Math.abs(sc-1)>=0.004){wrap.style.height=(b.offsetHeight*sc)+'px';}else{wrap.style.height='auto';}}
+function rnd(v){return Math.round(v*20)/20;}
+function setTs(v){
+  if(isStack()){v=Math.min(1.8,Math.max(0.9,rnd(v)));tsS=v;apply(v);put('odt-ts-stack',v);return true;}
+  v=Math.min(1.6,Math.max(0.8,rnd(v)));root.classList.remove('tsflow');fit();apply(v);
+  if(overflows()){root.classList.add('tsflow');fit();}
+  ts=v;layout();put('odt-ts',ts);return true;}
+function fillMax(){
+  if(isStack()){return setTs(stackDefault())&&tsS;}
+  var v=1;root.classList.remove('tsflow');fit();apply(v);
+  if(overflows()){while(v>0.8){v=rnd(v-0.05);apply(v);if(!overflows())break;}}
+  else{while(v<1.6){apply(rnd(v+0.05));if(overflows())break;v=rnd(v+0.05);}}
+  apply(v);if(overflows()){root.classList.add('tsflow');fit();}
+  ts=v;layout();put('odt-ts',ts);return v;}
+function cur(){return isStack()?(tsS===null?stackDefault():tsS):ts;}
+function refresh(){fit();if(pdf())return;
+  if(isStack()){apply(cur());}
+  else if(stored){setTs(ts);}else{fillMax();}}
+window.odtZoom={set:setTs,get:cur,max:fillMax,mode:function(){return isStack()?'stack':'canvas';}};
 var bi=document.getElementById('zoomIn'),bo=document.getElementById('zoomOut'),bf=document.getElementById('zoomFit');
-if(bi)bi.addEventListener('click',function(){setTs(ts+0.05);});
-if(bo)bo.addEventListener('click',function(){setTs(ts-0.05);});
-if(bf)bf.addEventListener('click',function(){setTs(1);window.odtZoom.max();});
+if(bi)bi.addEventListener('click',function(){stored=true;setTs(cur()+0.05);});
+if(bo)bo.addEventListener('click',function(){stored=true;setTs(cur()-0.05);});
+if(bf)bf.addEventListener('click',function(){stored=false;try{localStorage.removeItem('odt-ts');}catch(e){}fillMax();});
 document.addEventListener('keydown',function(e){if(!(e.metaKey||e.ctrlKey))return;var k=e.key;
-  if(k==='='||k==='+'){e.preventDefault();setTs(ts+0.05);}else if(k==='-'||k==='_'){e.preventDefault();setTs(ts-0.05);}else if(k==='0'){e.preventDefault();setTs(1);window.odtZoom.max();}},{passive:false});
-window.addEventListener('wheel',function(e){if(!e.ctrlKey)return;e.preventDefault();setTs(ts-e.deltaY*0.005);},{passive:false});
-fit();apply(ts);if(stored)setTs(ts);else window.odtZoom.max();
-window.addEventListener('resize',function(){fit();setTs(ts);});
-window.addEventListener('beforeprint',function(){b.classList.remove('fitted');b.style.cssText='';wrap.style.cssText='';root.style.setProperty('--ts',1);});window.addEventListener('afterprint',function(){fit();apply(ts);});})();
+  if(k==='='||k==='+'){e.preventDefault();stored=true;setTs(cur()+0.05);}else if(k==='-'||k==='_'){e.preventDefault();stored=true;setTs(cur()-0.05);}else if(k==='0'){e.preventDefault();stored=false;fillMax();}},{passive:false});
+window.addEventListener('wheel',function(e){if(!e.ctrlKey||isStack())return;e.preventDefault();stored=true;setTs(ts-e.deltaY*0.005);},{passive:false});
+refresh();
+var rt=null;function onResize(){if(rt)clearTimeout(rt);rt=setTimeout(refresh,60);}
+window.addEventListener('resize',onResize);window.addEventListener('orientationchange',onResize);
+if(mqS){if(mqS.addEventListener)mqS.addEventListener('change',onResize);else if(mqS.addListener)mqS.addListener(onResize);}
+if(document.fonts&&document.fonts.ready&&document.fonts.ready.then)document.fonts.ready.then(function(){refresh();});
+window.addEventListener('load',refresh);window.addEventListener('pageshow',refresh);
+window.addEventListener('beforeprint',function(){clear();root.classList.remove('stack','phone','tsflow');root.style.setProperty('--ts',1);});window.addEventListener('afterprint',refresh);
+/* Full screen is not available everywhere (for example Safari on iPhone): hide the button there. */
+var fs=document.getElementById('fsBtn');if(fs&&!(document.fullscreenEnabled||document.webkitFullscreenEnabled))fs.style.display='none';
+})();
 </script>
 </body>
 </html>
